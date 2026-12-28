@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* 배치: 위에서부터 필름 스트립(시대) → 게이지 3개와 더 모을 증거(따라 내려온다) → 시대 카드 1장. 폭 760px 한 단. 넓은 화면의 시대 카드만 두 단(장면 | 선택) */
+  /* 배치: 위에서부터 필름 스트립(시대) → 게이지 3개와 더 필요한 증거(따라 내려온다) → 시대 카드 1장. 폭 760px 한 단. 넓은 화면의 시대 카드만 두 단(장면 | 선택) */
   --ink:#0f191c;
   --panel:#17262b;
   --panel-2:#1e3138;
@@ -127,14 +127,14 @@ button{font:inherit;color:inherit}
 .wrap.play .gauges{position:sticky;top:0;z-index:5;background:var(--ink);padding:6px 0;margin:-6px 0}   /* 응수를 고를 때도 값이 보이게 */
 .score{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
 .score b{font-family:var(--display);font-weight:800;font-size:18px;color:var(--film)}
-.why{background:none;border:0;padding:2px 6px;cursor:pointer;border-bottom:1px dotted var(--muted)}   /* 누르면 더 모을 증거가 바뀐 까닭이 나온다 */
+.why{background:none;border:0;padding:2px 6px;cursor:pointer;border-bottom:1px dotted var(--muted)}   /* 누르면 더 필요한 증거가 바뀐 까닭이 나온다 */
 .score .sum{max-width:420px;margin:6px auto 0;padding:4px 12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;max-height:50vh;overflow:auto}
 /* 막대의 위험한 쪽: 지구 피해와 우물 손상은 100 쪽, 사람들 생활은 0 쪽에 빗금 */
 .g-env .bar::after,.g-civ .bar::after,.g-rift .bar::after{content:"";position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--alert) 0 2px,transparent 2px 5px)}
 .g-env .bar::after{right:0;width:var(--env-zone)}
 .g-civ .bar::after{left:0;width:var(--civ-zone)}
 .g-rift .bar::after{right:0;width:var(--rift-zone)}
-/* 더 모을 증거만큼의 빈칸 */
+/* 더 필요한 증거만큼의 빈칸 */
 .pips{display:inline-flex;flex-wrap:wrap;gap:3px;margin-left:8px;vertical-align:middle}
 .pips i{width:8px;height:12px;border:1px solid var(--film);border-radius:2px}
 /* 선택 카드의 값: ▲▼ 채운 모양은 좋아지는 것, △▽ 빈 모양은 나빠지는 것. 붉은색은 위험 기준에 닿았을 때만 쓴다 */
@@ -847,7 +847,7 @@ const TEXT_KO = {
     scrChoose: '{year}년 · 고르기',
     scrResult: '{year}년 · 결과',
     scrEnd: '결말(이번 판 시간에 넣지 않음)',
-    force: '더 모을 증거',
+    force: '더 필요한 증거',
     forceDone: '증거는 다 모았다',
     move: '그의 속셈',
     gapNew: '‘그를 읽는 법’을 하나 알아내서, 수첩 뒤쪽에 적어 뒀어.',
@@ -877,7 +877,7 @@ const TEXT_KO = {
     again: '사과는 아직도 안 썩었어.',
     againWon: '이제 사과는 썩어. 그런데 아직 못 본 끝이 있어서, 내가 한 번 더 가 보려고 해.',
     win: '붉은 단추를 단 그 손님은 1965년에 마지막으로 나타나. 그때까지 증거를 모아서 그를 이겨야 해.',
-    plan: '그의 속셈을 적는 표가 16칸이야. 앞사람들이 {n}칸을 채웠어. 그한테 증거를 내밀 때마다 한 칸씩 알게 돼. 다 못 채워도 이길 수는 있어.',
+    plan: '‘그의 속셈 표’는 그가 어느 해에 무슨 속셈을 썼는지 우리가 적는 표야. 지금 16칸 중 {n}칸을 채웠어. 다 못 채워도 이길 수는 있어.',
     help: '수첩 사이에 증거가 하나 끼워져 있었어. 앞사람이 다음 사람 쓰라고 남겨 둔 거야. 덕분에 하나는 덜 모아도 돼.'
   },
   mods: {
@@ -905,7 +905,7 @@ const TEXT_KO = {
   moves: {
     rush: { name: '재촉하기' },
     lure: { name: '꼬드기기' },
-    doubt: { name: '일러바치기' },
+    doubt: { name: '몰아세우기' },
     free: { name: '공짜로 주기' }
   },
   leans: {
@@ -925,13 +925,13 @@ const TEXT_KO = {
     },
     1907: {
       rush: { hit: '공장 세 곳의 설계도', trail: '공장 계약서' },
-      lure: { hit: '램프를 버리라는 전단지', trail: '램프 가게에 돌린 명함' },
+      lure: { hit: '램프를 바꾸라는 전단지', trail: '램프 가게에 돌린 명함' },
       doubt: { hit: '늙지 않은 그의 사진', trail: '직원 없는 사무실 주소' },
       free: { hit: '‘이번 달만 공짜’ 가격표', trail: '재떨이 상자의 회사 주소' }
     },
     1933: {
       rush: { hit: '밤에도 일하라는 지시서', trail: '공장장에게 쓴 편지' },
-      lure: { hit: '고무 전선을 버리라는 전단지', trail: '다음에 갈 공장 목록' },
+      lure: { hit: '고무 전선을 바꾸라는 전단지', trail: '다음에 갈 공장 목록' },
       doubt: { hit: '나와 그가 찍힌 사진', trail: '그의 사진첩' },
       free: { hit: '공짜 컵 만 개 영수증', trail: '컵 바닥의 회사 표시' }
     },
@@ -948,7 +948,7 @@ const TEXT_KO = {
     1933: '1933년에 조수하고 만든 튼튼한 전선도 아직 잘 쓰고 있어. 버리는 전선이 줄어서 지구 피해가 조금 덜 늘었어.'
   },
   force: {
-    base: '처음에 더 모을 증거',
+    base: '처음에 필요한 증거',
     invent: '꼭 필요한 걸 잃은 사람들이 그를 믿기 시작했어. 그래서 증거를 하나 더 모아야 해.',
     ad: {
       block: '광고가 안 실려서, 그를 믿는 사람이 많이 줄었어. 그래서 증거를 덜 모아도 돼.',
@@ -956,7 +956,7 @@ const TEXT_KO = {
       other: '광고를 본 사람들이 그를 믿기 시작했어. 그래서 증거를 더 많이 모아야 해.'
     },
     env: '사람들이 망가진 지구에 익숙해져서, 그가 이상한 말을 해도 그냥 믿어. 그래서 증거를 하나 더 모아야 해.',
-    hit: '증거도 얻었고, 그를 의심하는 사람도 생겼어. 그래서 더 모을 증거가 한꺼번에 줄었어.',
+    hit: '증거도 얻었고, 그를 의심하는 사람도 생겼어. 그래서 더 필요한 증거가 한꺼번에 줄었어.',
     break: '증거를 본 사람들은 이제 그를 안 믿어. 그래서 증거를 하나 덜 모아도 돼.'
   },
   duel: {
@@ -1009,7 +1009,7 @@ const TEXT_KO = {
   },
   plan: {
     title: '그의 속셈 표',
-    note: '시대마다 그의 속셈을 칸칸이 적는 표야. 그한테 증거를 내밀면 한 칸을 알아낼 수 있어. 다 채우면 그가 숨긴 게 보일 거야.',
+    note: '그가 어느 해에 무슨 속셈을 썼는지 우리가 적는 표야. 증거를 내밀면 한 칸을 알게 돼. 다 채우면 그가 숨긴 게 보일 거야.',
     count: '16칸 중 {n}칸',
     empty: '아직 모르는 칸이야',
     new: '표에서 한 칸을 채웠어.',
@@ -1047,27 +1047,27 @@ const TEXT_KO = {
           hit2: '불에 잘 탄다는 소문이 퍼지자, 공을 받겠다는 사람이 아무도 없었어. 팔 데가 없어진 손님은 공을 실은 수레를 문 앞에 두고 가 버렸어.<br>―<br>상자를 하나 열어 봤더니 공 사이에 쪽지가 끼어 있었어.<br>‘1869년 올버니. 무조건 빨리, 많이 만들게 할 것.’<br>못 쓰는 공까지 내다 팔려던 까닭이 이거였어. 쪽지만 빼서 가져왔어.',
           move: '그날 밤에도 손님은 이웃 공장을 돌아다니면서 똑같은 말을 했어. “많이 만드셔야죠.”',
           break: '나는 공장 주인들을 찾아가서, 지금까지 모은 증거를 보여 줬어. 손님이 공장마다 똑같은 말을 했다는 걸 알고, 주인들은 화를 내면서 기계를 껐어.',
-          trail: '말리지 않고 손님 뒤를 몰래 따라가 봤어. 공장들은 밤새 상아를 깎았어. 대신 손님이 흘린 주문서를 주웠어. ‘1869년 올버니, 공 만 개.’',
+          trail: '손님 뒤를 몰래 따라가 봤어. 공장들은 밤새 상아를 깎았어. 손님이 주문서를 흘렸어. ‘1869년 올버니, 공 만 개. 안 팔려도 만들 것.’',
           dodge: '공장을 다 막을 수는 없어서, 제일 큰 공장의 문만 잠갔어. 거기는 멈췄지만, 나머지 공장은 밤새 상아를 깎았어.'
         },
         lure: {
           tell: '손님이 직원의 손을 들여다봤어. 상아를 깎다가 베인 자국이 손가락마다 있었거든.<br>“또 다치셨네요. 이 재료만 있으면 다칠 일이 없어요. 그러니까 뭐든지 다 이걸로 만드세요.”<br>직원은 얼른 손을 감췄어. 정말 많이 아팠나 봐.',
           tell2: '손님이 갑자기 창문을 활짝 열더니, 길에 대고 크게 외쳤어.<br>“다들 여기 보세요! 이제 상아는 필요 없습니다!”<br>자다 깬 사람들이 하나둘 모여들었어. 손님은 그 앞에서 하얀 공을 굴려 보였어. 구경꾼이 늘수록 목소리도 점점 커졌어.',
-          hit: '직원이 빗부터 만들겠다고 하니까, 손님은 할 말이 없어졌어. 다친 손을 핑계로 뭐든지 다 만들게 하려고 했는데 안 된 거야. 그냥 나가 버렸는데, 의자에 칼을 한 자루 두고 갔어.<br>―<br>상아를 깎는 칼이었어. ‘1869년 올버니에서 산 칼’이라는 이름표가 붙어 있었어. 손님이 집집마다 다니면서 칼을 사들였다고 직원이 알려 줬어. 상아를 못 깎게 해서 플라스틱만 쓰게 하려던 거야. 칼은 천에 싸서 가져왔어.',
-          hit2: '공 굴리는 것도 자꾸 보면 시시하잖아. 구경꾼들은 하품을 하면서 집에 가 버렸는데, 손님은 창가에서 혼자 떠들고 있었어. 그사이에 나는 손님의 가방을 열어 봤어.<br>―<br>상아를 깎는 칼이 있었어. ‘1869년 올버니에서 산 칼’이라는 이름표가 달려 있었어. 직원도 며칠 전에 그 손님한테 칼을 팔았다고 했어. 깎을 칼이 없으면 다들 플라스틱을 쓸 수밖에 없겠지. 칼은 내가 빼 왔어.',
+          hit: '직원이 빗부터 만들겠다고 하니까, 손님은 할 말이 없어졌어. 다친 손을 핑계로 뭐든지 다 만들게 하려고 했는데 안 된 거야. 그냥 나가 버렸는데, 의자에 칼을 한 자루 두고 갔어.<br>―<br>상아를 깎는 칼이었어. 이름표에 ‘1869년 올버니. 상아를 못 깎게 사들인 칼’이라고 적혀 있었어. 손님이 집집마다 다니면서 칼을 샀다고 직원이 알려 줬어. 플라스틱만 쓰게 하려던 거야. 칼은 천에 싸서 가져왔어.',
+          hit2: '공 굴리는 것도 자꾸 보면 시시하잖아. 구경꾼들은 하품을 하면서 집에 가 버렸는데, 손님은 창가에서 혼자 떠들고 있었어. 그사이에 나는 손님의 가방을 열어 봤어.<br>―<br>상아를 깎는 칼이 있었어. 이름표에 ‘1869년 올버니. 상아를 못 깎게 사들인 칼’이라고 적혀 있었어. 직원도 며칠 전에 칼을 팔았다고 했어. 칼이 없으면 다들 플라스틱을 쓸 수밖에 없겠지. 칼은 내가 빼 왔어.',
           move: '그날 밤 손님은 상아 깎는 사람들을 한 집 한 집 찾아다녔어. “이 일은 곧 필요 없어질 거예요.” 그 말을 들은 사람들은 일할 마음을 잃었어.',
           break: '나도 그 집들을 돌면서 증거를 내밀었는데, 다들 안 믿었어. 그런데 새벽에 한 사람이 찾아왔어. “옆집에도 똑같이 말했다네요.” 그제야 다들 칼을 다시 잡았어.',
-          trail: '말리고 싶은 걸 꾹 참고, 손님이 가는 집마다 뒤따라가 봤어. 사람들은 일을 그만두고 칼을 하나둘 팔았어. 대신 손님이 들고 다니던 목록을 베껴 왔어. ‘1869년 올버니에서 찾아갈 집’이라고 적혀 있어.',
+          trail: '말리고 싶은 걸 꾹 참고, 손님이 가는 집마다 뒤따라가 봤어. 사람들은 일을 그만두고 칼을 하나둘 팔았어. 손님의 목록을 베껴 왔는데, ‘1869년 올버니, 일을 그만두게 할 집’이라고 적혀 있어.',
           dodge: '젊은 사람들은 벌써 일을 그만두고 떠난 뒤였어. 그래도 제일 나이 많은 사람은, 내가 붙잡았더니 조금만 더 해 보겠다고 했어.'
         },
         doubt: {
           tell: '손님이 갑자기 내가 숨은 문을 가리켰어.<br>“저 뒤에 계신 분, 아는 분이세요?”<br>일부러 그러는지 목소리가 아주 컸어. 옆방에서 일하던 사람들까지 다 나와서 나를 쳐다봤고, 손님은 그걸 보면서 웃었어.',
           tell2: '손님이 주머니에서 시계를 꺼내더니, 내가 숨은 문을 가리켰어.<br>“저 뒤에 있는 사람, 해 뜨기 전에 내보내세요.”<br>그러고는 직원이 대답도 하기 전에 시계를 또 들여다봤어.',
-          hit: '손님은 내가 화내기를 기다리는 것 같았어. 그런데 내가 가만히 있으니까, 쳐다보던 사람들도 금방 일하러 돌아갔어. 손님은 재미가 없어졌는지 그냥 나가 버렸어.<br>―<br>손님이 서 있던 자리에 명함이 한 장 떨어져 있었어. 이름이 있어야 할 자리는 비어 있고, 뒤에 ‘1869년 올버니’라고만 적혀 있었어. 사람이라면 이름이 있을 텐데. 얼른 주워서 주머니에 넣었어.',
-          hit2: '재료가 없어져서 다들 그걸 찾느라, 나를 내보낼 틈이 없었어. 손님은 시계만 자꾸 들여다보다가 결국 인사도 없이 뛰어나갔어. 급하게 시계를 넣다가 명함을 떨어뜨린 줄도 몰랐어.<br>―<br>명함에는 이름이 없었어. 뒤집어 보니까 ‘1869년 올버니’라고만 적혀 있었어. 자기 이름도 못 적는 손님이라니, 이것도 증거가 되겠지.',
-          move: '그날 밤 손님은 거리마다 내 옷차림을 알리고 다녔어. “이 동네 옷이 아닌 걸 입은 사람을 조심하세요.” 그래서 내가 지나가면 다들 돌아봤어.',
+          hit: '손님은 내가 화내기를 기다리는 것 같았어. 그런데 내가 가만히 있으니까, 쳐다보던 사람들도 금방 일하러 돌아갔어. 손님은 재미가 없어졌는지 그냥 나가 버렸어.<br>―<br>손님이 서 있던 자리에 명함이 한 장 떨어져 있었어. 이름이 있어야 할 자리는 비어 있고, 뒤에 ‘1869년 올버니. 이름을 물으면 말을 돌릴 것’이라고 적혀 있었어. 얼른 주머니에 넣었어.',
+          hit2: '재료가 없어져서 다들 그걸 찾느라, 나를 내보낼 틈이 없었어. 손님은 시계만 자꾸 들여다보다가 결국 인사도 없이 뛰어나갔어. 급하게 시계를 넣다가 명함을 떨어뜨린 줄도 몰랐어.<br>―<br>명함에는 이름이 없었어. 뒤집어 보니까 ‘1869년 올버니. 이름을 물으면 말을 돌릴 것’이라고 적혀 있었어. 이름을 숨기고 있었던 거야.',
+          move: '그날 밤 손님은 거리마다 큰 소리로 나를 가리켰어. “저 옷 좀 보세요. 이 동네 사람이 아니에요.” 그래서 내가 지나가면 다들 돌아봤어.',
           break: '나는 사람들 앞에 나가서 증거를 보여 줬어. 그러고는 손님의 구두를 가리켰어. 온통 진흙길인데 그 구두만 깨끗했거든. 이제 다들 내가 아니라 손님을 쳐다봤어.',
-          trail: '멀찍이 떨어져서, 손님이 묵는 데까지 몰래 따라가 봤어. 방에는 가구가 하나도 없었어. 잠도 안 자나 봐. 나는 ‘1869년 올버니’라고 적힌 주소표를 떼어 왔어. 그런데 따라가는 동안 나를 본 사람이 많아서, 우물 벽이 갈라졌어.',
+          trail: '멀찍이 떨어져서, 손님이 묵는 데까지 몰래 따라가 봤어. 방에는 가구가 하나도 없었어. 문에 붙은 주소표를 떼어 왔어. ‘1869년 올버니. 잠은 안 자니까 침대는 빼 주세요.’ 그런데 나를 본 사람이 많아서, 우물 벽이 갈라졌어.',
           dodge: '모자를 푹 눌러쓰고 뒷길로 빠져나왔어. 그래도 몇 사람은 내 얼굴을 봐서, 우물 벽이 조금 갈라졌어.'
         },
         free: {
@@ -1077,7 +1077,7 @@ const TEXT_KO = {
           hit2: '직원은 빗부터 만들어야 한다면서, 받았던 공을 손님한테 돌려줬어. 당황한 손님은 대꾸도 못 하고 나가 버렸는데, 들고 온 자루도 두고 갔어.<br>―<br>열어 보니까 똑같은 공이 가득했어. 자루 겉에는 ‘1869년 올버니. 전부 공짜로 줄 것’이라고 적혀 있었어. 자루째 가져왔어.',
           move: '그날 밤 손님은 술집마다 공을 한 자루씩 놓고 갔어. “값은 안 받습니다.” 공짜라니까 다들 좋아했어.',
           break: '나는 술집마다 다니면서 증거를 보여 주고, 그 공은 불에 잘 탄다고 알려 줬어. 술집에서는 다들 담배를 피우거든. 주인들은 깜짝 놀라서 자루를 돌려보냈어.',
-          trail: '골목에 숨어서, 술집을 도는 손님을 끝까지 따라다녔어. 사람들은 공짜로 받은 공을 금방 버렸고, 뒷골목에는 깨진 공이 쌓였어. 나는 자루에 묶여 있던 쪽지를 떼어 왔어. ‘1869년 올버니, 공짜’라고 적혀 있어.',
+          trail: '골목에 숨어서, 술집을 도는 손님을 끝까지 따라다녔어. 공짜로 받은 공은 금방 깨졌고, 뒷골목에는 그 조각이 쌓였어. 나는 자루에 묶인 쪽지를 떼어 왔어. ‘1869년 올버니, 공짜. 싫다고 해도 두고 올 것.’',
           dodge: '자루 몇 개는 내가 먼저 감췄어. 그래도 나머지 공은 하룻밤 사이에 다 나갔고, 금방 버려졌어.'
         }
       },
@@ -1122,31 +1122,31 @@ const TEXT_KO = {
         rush: {
           tell: '그가 주머니에서 시계를 꺼내서 화학자한테 보여 줬어.<br>“다른 사람이 먼저 내놓으면 어쩌시려고요?”<br>화학자가 생각할 시간을 달라고 했는데, 그는 그 말이 끝나기도 전에 시계를 또 들여다봤어.',
           tell2: '그의 뒤에는 플라스틱 손잡이가 든 상자가 천장까지 쌓여 있었어.<br>“주문은 없어도 됩니다. 가게마다 밀어 넣으면 되니까요.”<br>화학자는 언제 이렇게 많이 만들었냐면서 깜짝 놀랐어.',
-          hit: '실험 기록이 없어졌다는 말을 듣고, 그는 괜찮다고 했어. 그런데 시계를 볼 때마다 얼굴이 굳어졌어. 결국 못 기다리고 뛰어나가다가 둘둘 만 종이를 떨어뜨렸어.<br>―<br>펴 보니까 공장 세 곳을 어떻게 지을지 그린 설계도였어. ‘1907년 용커스, 올해 안에 다 지을 것.’ 발명을 알리기도 전에 공장부터 그려 놓은 거야. 다시 말아서 코트 속에 넣었어.',
-          hit2: '재료가 끊겨서 실험실이 문을 닫자, 가게들도 그 손잡이를 안 받겠다고 했어. 아무도 안 사니까 그는 쌓아 둔 상자를 그대로 두고 가 버렸어.<br>―<br>맨 밑의 상자를 들어 보니까 공장 세 곳의 설계도가 깔려 있었어. ‘1907년 용커스, 올해 안에 다 지을 것.’ 이만큼 쌓아 놓고도 더 만들려고 했던 거야. 접어서 가져왔어.',
+          hit: '실험 기록이 없어졌다는 말을 듣고, 그는 괜찮다고 했어. 그런데 시계를 볼 때마다 얼굴이 굳어졌어. 결국 못 기다리고 뛰어나가다가 둘둘 만 종이를 떨어뜨렸어.<br>―<br>펴 보니까 공장 세 곳을 어떻게 지을지 그린 설계도였어. ‘1907년 용커스. 살 사람이 없어도 올해 안에 다 지을 것.’ 발명을 알리기도 전에 공장부터 그린 거야. 얼른 챙겼어.',
+          hit2: '재료가 끊겨서 실험실이 문을 닫자, 가게들도 그 손잡이를 안 받겠다고 했어. 아무도 안 사니까 그는 쌓아 둔 상자를 그대로 두고 가 버렸어.<br>―<br>맨 밑의 상자를 들어 보니까 공장 세 곳의 설계도가 깔려 있었어. ‘1907년 용커스. 살 사람이 없어도 올해 안에 다 지을 것.’ 이만큼 쌓고도 더 만들려던 거야. 챙겨 왔어.',
           move: '그날 밤 그는 돈 많은 사람들을 저녁 식사에 불렀어. “이런 공장은 셋쯤 지으셔야죠.”',
           break: '나는 식탁 앞으로 가서 증거를 보여 주고, 그가 38년 전 올버니에서 한 말을 읽어 줬어. 방금 한 말하고 똑같았어. 모인 사람들은 서명도 안 하고 일어섰어.',
-          trail: '그가 부른 저녁 자리에 몰래 따라 들어가서, 식탁 밑에 숨었어. 다들 서명을 하는 바람에 굴뚝이 셋이나 새로 섰고, 까만 연기가 올라왔어. 대신 그가 떨어뜨린 계약서를 주웠어. ‘1907년 용커스’라고 적혀 있어.',
+          trail: '그가 부른 저녁 자리에 몰래 따라 들어가서, 식탁 밑에 숨었어. 다들 서명해서 굴뚝이 셋이나 새로 섰고, 까만 연기가 올라왔어. 그가 계약서를 떨어뜨렸어. ‘1907년 용커스. 안 팔려도 공장은 못 멈춘다.’',
           dodge: '모인 사람 절반이 서명해서 새 공장이 섰고, 까만 연기가 올라왔어. 나머지 절반은 급한 일이 생겼다고 둘러대서 먼저 돌려보냈어.'
         },
         lure: {
           tell: '그가 전기공의 덴 손을 가만히 들여다봤어.<br>“이것만 있으면 손을 델 일이 없을 거예요. 그러니까 집에 있는 것도 전부 이걸로 바꾸세요.”',
           tell2: '그가 골목에 전등을 환하게 켜고 사람들을 불러 모았어.<br>“다들 와서 구경하세요! 이거 하나면 램프는 필요 없습니다!”<br>사람이 모여들수록 그는 더 신이 나서 떠들었어.',
-          hit: '그러자 그는 할 말이 없어졌어. 전기공이 안 다치려면 그거면 충분하거든. 그는 나를 보더니 전단지를 두고 갔어.<br>―<br>‘1907년 용커스. 스위치를 바꿀 때, 멀쩡한 램프도 전부 버리세요.’<br>덴 손을 걱정하는 척하면서, 아직 쓸 수 있는 물건까지 버리게 하려던 거야. 이건 꼭 가져가야겠어.',
-          hit2: '내가 보고만 있으니까, 구경꾼들도 금방 싫증을 냈어. 켜 놓은 전등은 아무리 봐도 그냥 전등이잖아. 사람들이 다 가 버리자 그도 불을 끄고 돌아갔어.<br>―<br>전등을 걸었던 자리 밑에 전단지가 한 장 떨어져 있었어. ‘1907년 용커스. 스위치를 바꿀 때, 멀쩡한 램프도 전부 버리세요.’ 다들 불빛만 보느라 이 글은 못 읽었나 봐. 접어서 수첩에 끼웠어.',
+          hit: '그러자 그는 할 말이 없어졌어. 전기공이 안 다치려면 그거면 충분하거든. 그는 나를 보더니 전단지를 두고 갔어.<br>―<br>‘1907년 용커스. 스위치를 바꿀 때, 멀쩡한 램프도 전부 바꾸세요.’<br>덴 손을 걱정하는 척하면서, 상관없는 물건까지 바꾸게 하려던 거야. 이건 꼭 가져가야겠어.',
+          hit2: '내가 보고만 있으니까, 구경꾼들도 금방 싫증을 냈어. 켜 놓은 전등은 아무리 봐도 그냥 전등이잖아. 사람들이 다 가 버리자 그도 불을 끄고 돌아갔어.<br>―<br>전등을 걸었던 자리 밑에 전단지가 한 장 떨어져 있었어. ‘1907년 용커스. 스위치를 바꿀 때, 멀쩡한 램프도 전부 바꾸세요.’ 다들 불빛만 보느라 이 글은 못 읽었나 봐. 접어서 수첩에 끼웠어.',
           move: '그날 밤 그는 램프 가게를 하나씩 찾아다녔어. “아직도 이런 걸 고치세요?”',
           break: '나는 램프 가게 주인들한테 증거를 보여 줬어. 그가 가게마다 똑같은 말을 하고 다녔다는 걸 알고, 다들 고개를 저었어. 그러고는 내렸던 램프를 다시 걸었어.',
-          trail: '그가 램프 가게를 도는 동안, 몇 걸음 뒤에서 몰래 따라다녔어. 가게들이 하나둘 문을 닫아서, 밤에 불을 못 켜는 집이 늘었어. 대신 그가 가게마다 돌린 명함을 한 뭉치 주웠어. ‘1907년 용커스’라고 찍혀 있어.',
+          trail: '그가 램프 가게를 도는 동안, 뒤에서 몰래 따라다녔어. 가게들이 하나둘 문을 닫아서, 밤에 불을 못 켜는 집이 늘었어. 그가 가게마다 돌린 명함을 주웠어. ‘1907년 용커스. 램프 수리는 이제 받지 마세요.’',
           dodge: '램프 가게 한 곳의 주인을 붙잡고, 문을 닫지 말라고 부탁했어. 그 가게는 남았지만, 다른 골목에는 불을 못 켜는 집이 늘었어.'
         },
         doubt: {
           tell: '그가 갑자기 나를 가리키면서 큰 소리로 말했어.<br>“이 수상한 사람 좀 보세요!”<br>지나가던 사람들까지 다 모여들어서 나를 쳐다봤어. 그는 내가 뭐라고 할지 기다리는 것 같았어.',
-          tell2: '그가 나를 힐끗 보더니, 벽에 걸린 달력을 톡톡 두드렸어.<br>“저 사람, 오늘 안에 신고하셔야 합니다.”<br>화학자가 왜 그러냐고 묻는데도, 그는 오늘 날짜만 자꾸 두드렸어.',
-          hit: '내가 화도 안 내고 가만히 있으니까, 모였던 사람들은 시시하다면서 가 버렸어. 보는 사람이 없어지자 그도 말을 멈추고 나갔어.<br>―<br>그가 서 있던 자리에 사진이 한 장 떨어져 있었어. 뒤에 ‘1907년 용커스’라고 적힌 그의 사진이었어. 올버니에서 본 얼굴하고 똑같아. 38년이 지났는데 하나도 안 늙은 거야.',
-          hit2: '실험 기록이 없어져서 다들 그걸 찾느라, 아무도 신고할 생각을 안 했어. 그는 달력만 자꾸 쳐다보다가 결국 뛰어나갔어. 급하게 나가느라 사진을 떨어뜨렸어.<br>―<br>주워 보니까 그의 사진이었어. 뒤에는 ‘1907년 용커스’라고 적혀 있었어. 38년 전에 올버니에 왔던 얼굴하고 조금도 안 달라. 누구한테 보여 줘도 이상하다고 할걸.',
-          move: '그날 밤 그는 경비원한테 내 걸음걸이까지 알려 줬어. “꼭 잡으셔야 합니다.” 골목에서 호루라기 소리가 났어.',
+          tell2: '그가 나를 가리키더니, 벽에 걸린 달력을 톡톡 두드렸어.<br>“저 사람, 오늘 안에 신고하셔야 합니다.”<br>화학자가 왜 그러냐고 묻는데도, 그는 오늘 날짜만 자꾸 두드렸어.',
+          hit: '내가 화도 안 내고 가만히 있으니까, 모였던 사람들은 시시하다면서 가 버렸어. 보는 사람이 없어지자 그도 말을 멈추고 나갔어.<br>―<br>그가 서 있던 자리에 그의 사진이 떨어져 있었어. 38년 전 사진 옆에 ‘1907년 용커스’라고 적힌 새 사진을 붙여 놨는데, 두 얼굴이 똑같아. 하나도 안 늙은 거야.',
+          hit2: '실험 기록이 없어져서 다들 그걸 찾느라, 아무도 신고할 생각을 안 했어. 그는 달력만 자꾸 쳐다보다가 결국 뛰어나갔어. 급하게 나가느라 사진을 떨어뜨렸어.<br>―<br>주워 보니까 그의 사진이었어. 38년 전 사진 옆에 ‘1907년 용커스’라고 적힌 새 사진이 붙어 있었어. 두 얼굴이 조금도 안 달라. 누가 봐도 이상하다고 할걸.',
+          move: '그날 밤 그는 경비원을 불러 놓고 나를 가리켰어. “저 사람, 꼭 잡으세요.” 골목에서 호루라기 소리가 났어.',
           break: '나는 도망가지 않고 경비원한테 증거를 보여 줬어. 그리고 38년 전에 올버니에 있던 사람이 왜 하나도 안 늙었는지, 그한테 물어보라고 했어. 그가 대답을 못 하자 경비원은 나를 놓아줬어.',
-          trail: '도망가는 척하다가 되돌아서, 이번에는 내가 그를 따라가 봤어. 그의 회사 이름은 ‘편한 내일’인데, 사무실에 직원이 한 명도 없었어. 나는 ‘1907년 용커스’라고 적힌 주소표를 떼어 왔어. 그런데 쫓기는 동안 나를 본 사람이 많아서, 우물 벽이 갈라졌어.',
+          trail: '도망가는 척하다가 되돌아서, 이번에는 내가 따라가 봤어. 그의 회사 ‘편한 내일’ 사무실에는 직원이 한 명도 없었어. 문에 붙은 주소표를 떼어 왔어. ‘1907년 용커스. 수리 안 함. 찾아오지 마세요.’ 그런데 나를 본 사람이 많아서, 우물 벽이 갈라졌어.',
           dodge: '전기공의 작업복을 빌려 입고 빠져나왔어. 그래도 경비원 한 명이 내 얼굴을 봐서, 우물 벽이 조금 갈라졌어.'
         },
         free: {
@@ -1156,7 +1156,7 @@ const TEXT_KO = {
           hit2: '화학자가 전기 부품만 만들겠다고 하니까, 전기공도 다른 물건은 필요 없다면서 약통을 돌려줬어. 그는 뭐라고 하려다가 말고 나가 버렸어.<br>―<br>전기공이 약통에 붙어 있던 가격표를 나한테 건네줬어. 그의 글씨였어. ‘1907년 용커스. 무엇이든 이번 달만 공짜. 다음 달부터 값은 두 배.’ 덴 손에 약을 발라 준 것도, 나중에 돈을 받으려고 그런 거였어.',
           move: '그날 밤 그는 역 앞에서 재떨이를 나눠 줬어. “하나 더 가져가세요.” 담배를 안 피우는 사람들도 공짜라니까 받아 갔어.',
           break: '나는 역 앞에서 증거를 보여 줬는데, 다들 그냥 지나갔어. 그런데 다음 날, 나중에 더 팔려는 속셈이었냐면서 재떨이를 돌려주러 왔어.',
-          trail: '재떨이를 다 나눠 주고 돌아가는 그를 몰래 따라가 봤어. 길가에는 사람들이 집에 가다가 버린 재떨이가 벌써 쌓여 있었어. 안 썩는 쓰레기가 또 늘어난 거야. 나는 그가 버린 빈 상자에서 회사 주소를 떼어 왔어. ‘1907년 용커스’라고 적혀 있어.',
+          trail: '재떨이를 다 나눠 주고 돌아가는 그를 몰래 따라가 봤어. 길가에는 남은 재떨이가 잔뜩 쌓여 있었어. 안 썩는 물건이 또 늘어난 거야. 그가 두고 간 빈 상자에서 회사 주소를 떼어 왔어. ‘1907년 용커스. 담배를 안 피워도 무조건 줄 것.’',
           dodge: '재떨이 상자를 하나 들고 달아났어. 그래도 남은 상자는 금방 비었고, 길가에는 버린 재떨이가 쌓였어.'
         }
       },
@@ -1205,27 +1205,27 @@ const TEXT_KO = {
           hit2: '회사가 실험을 그만뒀다는 소문이 나자, 공장들도 가루를 안 받겠다고 했어. 그는 포대를 하나도 못 내리고 트럭을 돌려서 가 버렸어.<br>―<br>트럭을 돌려보낸 공장 사람이 나한테 종이를 한 장 건네줬어. 그가 주고 간 지시서였어. ‘1933년 노스위치. 밤에도 쉬지 말고 만들 것.’ 접어서 수첩에 끼웠어.',
           move: '그날 밤 그는 공장장을 찾아갔어. “기계를 밤에도 돌리시죠.” 얼마 뒤에 공장 창문마다 불이 켜졌어.',
           break: '나는 공장장 책상에 증거를 하나씩 올려놨어. 공장장은 바쁘다면서 나를 내보냈어. 그런데 한밤중에 기계 소리가 멈췄어. 혼자서 다 읽어 봤나 봐.',
-          trail: '공장장을 만나러 가는 그를 따라서, 공장 안까지 몰래 들어가 봤어. 공장은 밤새 돌아갔고, 굴뚝에서는 까만 연기가 나왔어. 대신 공장장 책상에서 그가 보낸 편지를 베껴 왔어. ‘1933년 노스위치’라고 적혀 있어.',
+          trail: '공장장을 만나러 가는 그를 따라서, 공장 안까지 몰래 들어가 봤어. 공장은 밤새 돌아갔고, 까만 연기가 나왔어. 공장장 책상에서 그의 편지를 베껴 왔어. ‘1933년 노스위치. 쓸 데가 없어도 많이 만드세요.’',
           dodge: '전기를 내려서 공장 건물 하나는 멈추게 했어. 하지만 옆 건물은 밤새 까만 연기를 내면서 돌아갔어.'
         },
         lure: {
           tell: '그가 조수한테 아버지의 덴 손 이야기를 꺼냈어.<br>“이 가루만 있었어도 손을 안 다치셨을 텐데요. 그러니까 어디에나 다 써야죠.”<br>조수는 아버지 생각이 났는지, 고개를 숙이면서 가루 통을 꼭 쥐었어.',
           tell2: '그가 의자 위에 올라가서 손뼉을 쳤어.<br>“다들 여기 보세요! 이제 고무 전선은 필요 없습니다!”<br>실험실 사람들이 우르르 모여들자, 그의 목소리가 더 커졌어.',
-          hit: '조수는 전선에만 쓰겠다고 했어. 손을 안 데려면 전선만 바꾸면 되거든. 그는 들고 있던 종이를 구겨서 버리고 나갔어.<br>―<br>펴 보니까 전단지였어. ‘1933년 노스위치. 멀쩡한 고무 전선도 전부 버리세요.’ 아버지 이야기를 꺼낸 건, 멀쩡한 것까지 버리게 하려는 핑계였던 거야. 구김을 펴서 가져왔어.',
-          hit2: '내가 끼어들지 않고 보고만 있으니까, 사람들은 박수를 한 번 치고 자기 자리로 돌아갔어. 그는 혼자 의자 위에 서 있다가, 민망한 얼굴로 내려와서 나갔어.<br>―<br>의자 위에 전단지가 한 장 남아 있었어. ‘1933년 노스위치. 멀쩡한 고무 전선도 전부 버리세요.’ 박수를 받고 나면 이걸 돌리려고 했나 봐. 다른 사람이 보기 전에 내가 집어 왔어.',
+          hit: '조수는 전선에만 쓰겠다고 했어. 손을 안 데려면 전선만 바꾸면 되거든. 그는 들고 있던 종이를 구겨서 놓고 나갔어.<br>―<br>펴 보니까 전단지였어. ‘1933년 노스위치. 멀쩡한 고무 전선도 전부 바꾸세요.’ 아버지 이야기를 꺼낸 건, 멀쩡한 것까지 바꾸게 하려는 핑계였던 거야. 구김을 펴서 가져왔어.',
+          hit2: '내가 끼어들지 않고 보고만 있으니까, 사람들은 박수를 한 번 치고 자기 자리로 돌아갔어. 그는 혼자 의자 위에 서 있다가, 민망한 얼굴로 내려와서 나갔어.<br>―<br>의자 위에 전단지가 한 장 남아 있었어. ‘1933년 노스위치. 멀쩡한 고무 전선도 전부 바꾸세요.’ 박수를 받고 나면 이걸 돌리려고 했나 봐. 다른 사람이 보기 전에 내가 집어 왔어.',
           move: '그날 밤 그는 고무 전선을 만드는 기술자들을 찾아갔어. “그 기술은 이제 필요 없어요.” 그 말을 들은 기술자들은 겁이 나서 짐을 싸기 시작했어.',
           break: '짐을 싸는 기술자들 앞에 증거를 펼쳐 놨어. “우리한테만 한 말이 아니었네요.” 그가 가는 곳마다 사람들을 그만두게 했다는 걸 알고, 기술자들은 싸던 짐을 도로 풀었어.',
-          trail: '기술자들을 찾아가는 그를 몰래 따라가서, 문밖에 숨어 있었어. 일자리를 잃고 떠나는 사람들을 보고만 있으려니까 미안했어. 대신 그의 가방에서 다음에 갈 공장 목록을 베껴 왔어. 맨 위에 ‘1933년 노스위치에서 출발’이라고 적혀 있어.',
+          trail: '기술자들을 찾아가는 그를 몰래 따라가서, 문밖에 숨어 있었어. 일자리를 잃고 떠나는 사람들을 보고만 있으려니까 미안했어. 그의 가방에서 다음에 갈 공장 목록을 베껴 왔어. ‘1933년 노스위치부터. 기술자를 다 내보내게 할 것.’',
           dodge: '기술자들은 거의 다 일자리를 잃고 떠났어. 그래도 몇 사람은 내가 붙잡고 부탁했더니, 조금만 더 남아 보겠다고 했어.'
         },
         doubt: {
           tell: '그가 갑자기 내 팔을 잡아서 번쩍 들어 올렸어.<br>“다들 이 얼굴 좀 보세요!”<br>사람들이 우르르 몰려들었어. 그는 내가 화내기를 기다리는 것 같았어.',
-          tell2: '그가 경비원의 손목시계를 톡톡 쳤어.<br>“저 사람, 문 닫기 전에 잡으셔야죠.”<br>경비원이 무슨 일이냐고 묻는데도, 그는 시계만 자꾸 가리켰어.',
-          hit: '내가 화도 안 내고 가만히 있으니까, 사람들은 금방 조수 쪽으로 가 버렸어. 보는 사람이 없어지자 그는 내 팔을 놓고 나갔어.<br>―<br>바닥에 사진이 한 장 떨어져 있었어. 올버니에 있던 나하고 그가 찍혀 있고, 뒤에 ‘1933년 노스위치에서 보여 줄 것’이라고 적혀 있었어. 나를 신고하려던 사진에 자기까지 나온 거야.',
-          hit2: '장비가 고장 나서 경비원까지 그리로 불려 갔어. 그는 시계를 보면서 기다리다가, 문 닫는 종이 울리니까 화를 내면서 나가 버렸어. 주머니에서 사진이 떨어진 줄도 몰랐어.<br>―<br>뒤에 ‘1933년 노스위치에서 보여 줄 것’이라고 적혀 있었어. 앞에는 올버니에 있던 내가 찍혀 있고, 바로 옆에 그도 서 있었어. 나를 신고하려던 사진에 자기까지 나온 거야.',
-          move: '그날 밤 그는 낡은 사진을 보여 주고 다녔어. “육십 년도 더 된 사진입니다. 이 사람, 이상하지 않으세요?” 올버니에 있던 내가 찍혀 있었어.',
+          tell2: '그가 나를 가리키면서 경비원의 시계를 쳤어.<br>“저 사람, 문 닫기 전에 잡으셔야죠.”<br>경비원이 왜냐고 묻는데도, 그는 시계만 자꾸 가리켰어.',
+          hit: '내가 화도 안 내고 가만히 있으니까, 사람들은 금방 조수 쪽으로 가 버렸어. 보는 사람이 없어지자 그는 내 팔을 놓고 나갔어.<br>―<br>바닥에 사진이 한 장 떨어져 있었어. 올버니에 있던 나하고 그가 찍혀 있고, 뒤에 ‘1933년 노스위치에서 보여 줄 것’이라고 적혀 있었어. 나를 몰아세우려던 사진에 자기도 나온 거야.',
+          hit2: '장비가 고장 나서 경비원까지 그리로 불려 갔어. 그는 시계를 보면서 기다리다가, 문 닫는 종이 울리니까 화를 내면서 나가 버렸어. 주머니에서 사진이 떨어진 줄도 몰랐어.<br>―<br>뒤에 ‘1933년 노스위치에서 보여 줄 것’이라고 적혀 있었어. 앞에는 올버니에 있던 내가 찍혀 있고, 바로 옆에 그도 서 있었어. 나를 몰아세우려던 사진에 자기도 나온 거야.',
+          move: '그날 밤 그는 사람들 앞에 낡은 사진을 내밀었어. “육십 년 전 사진입니다. 이 사람, 이상하지 않으세요?” 올버니에 있던 내가 찍혀 있었어.',
           break: '나는 사진 구석을 가리켰어. 그도 똑같은 얼굴로 거기 서 있었거든. 모아 둔 증거까지 보여 주니까, 경비원은 내가 아니라 그를 밖으로 내보냈어.',
-          trail: '사람들 사이로 빠져나와서, 그가 묵는 데까지 몰래 따라가 봤어. 거기서 그의 사진첩을 찾아냈는데, 맨 뒤에 ‘1933년 노스위치’라고 적혀 있었어. 어느 사진에서나 똑같은 얼굴이야. 그런데 나를 알아본 사람이 많아서, 우물 벽이 갈라졌어.',
+          trail: '사람들 사이로 빠져나와서, 그가 묵는 데까지 몰래 따라가 봤어. 거기서 그의 사진첩을 빼 왔어. 육십 년 전 사진 옆에 ‘1933년 노스위치’라고 적힌 사진이 있는데, 두 얼굴이 똑같아. 그런데 나를 알아본 사람이 많아서, 우물 벽이 갈라졌어.',
           dodge: '조수의 흰 가운을 빌려 입고 빠져나왔어. 그래도 경비원이 내 얼굴을 봐서, 우물 벽이 조금 갈라졌어.'
         },
         free: {
@@ -1234,8 +1234,8 @@ const TEXT_KO = {
           hit: '회사가 실험을 그만두면서, 그가 문 앞에서 컵을 나눠 주는 것도 못 하게 했어. 줄 데가 없어진 그는 상자를 쌓아 둔 채 가 버렸어.<br>―<br>상자 안에 컵을 사들인 영수증이 있었어. ‘1933년 노스위치, 공짜로 뿌릴 컵 만 개.’ 아무도 달라고 안 했는데 만 개나 준비한 거야. 영수증만 떼어 왔어.',
           hit2: '조수는 고맙다고 하면서도 컵을 돌려줬어.<br>“컵은 집에도 있어요. 이 가루는 전선에만 쓸 거고요.”<br>그는 돌려받은 컵을 들고 말없이 나가 버렸어.<br>―<br>그가 있던 자리에 영수증이 한 장 떨어져 있었어. ‘1933년 노스위치, 공짜로 뿌릴 컵 만 개.’ 언 손이 걱정돼서 준 게 아니라, 만 개 가운데 하나를 준 거였어. 영수증은 내가 가졌어.',
           move: '그날 밤 그는 공장 문 앞에서 컵을 나눠 줬어. “하나로는 부족하시죠?” 공짜라니까 일을 마치고 나온 사람들이 줄을 섰어.',
-          break: '나는 줄 선 사람들한테 증거를 보여 줬어. 그가 공짜로 주는 건 자꾸 버리게 하려는 거라고 했더니, 다들 컵을 안 받고 집으로 갔어.',
-          trail: '컵을 다 나눠 주고 돌아가는 그를 몰래 따라가 봤어. 길가에는 사람들이 금방 버린 컵이 안 썩고 굴러다녔어. 하나를 주워 보니까 바닥에 ‘편한 내일, 1933년 노스위치’라고 찍혀 있어서 가져왔어.',
+          break: '나는 줄 선 사람들한테 증거를 보여 주고, 공짜로 주는 데는 까닭이 있다고 했어. 다들 컵을 안 받고 집으로 갔어.',
+          trail: '컵을 다 나눠 주고 돌아가는 그를 몰래 따라가 봤어. 길가에는 벌써 컵이 굴러다녔어. 하나를 주웠더니 바닥에 ‘편한 내일, 1933년 노스위치. 집에 컵이 있어도 또 받으세요’라고 찍혀 있었어.',
           dodge: '줄 선 사람 절반한테 오늘은 끝났다고 둘러댔어. 그래서 그 사람들은 돌아갔지만, 나머지는 두 개씩 받아서 금방 버렸어.'
         }
       },
@@ -1285,7 +1285,7 @@ const TEXT_KO = {
           hit2: '광고가 안 나가니까, 접시를 들여놓겠다는 가게도 없었어. 그는 웃지도 않고 상자를 그대로 두고 나가 버렸어.<br>―<br>상자 위에 장부가 있었어. ‘1955년 뉴욕, 접시 백만 장. 전부 버리게 할 것.’ 팔기도 전에 버리게 할 생각부터 한 거야. 장부를 들고 나왔어.',
           move: '그날 밤 그는 접시 공장에 전화를 걸었어. “두 배로 만들어 두세요. 곧 부족해질 겁니다.”',
           break: '나는 공장장을 찾아가서 증거를 보여 주고, 계획표에 적힌 말을 읽어 줬어. ‘한 번 쓰고 버리게 할 것.’ 공장장은 그의 전화를 끊어 버렸어.',
-          trail: '그가 전화를 끊고 공장으로 가길래 몰래 따라가 봤어. 공장은 접시를 두 배로 찍어 냈고, 안 팔린 건 그대로 버렸어. 대신 그가 두고 간 주문서를 챙겼어. ‘1955년 뉴욕’이라고 적혀 있어.',
+          trail: '그가 전화를 끊고 공장으로 가길래 몰래 따라가 봤어. 공장은 접시를 두 배로 찍어 냈고, 안 팔린 건 버렸어. 그가 두고 간 주문서대로였어. ‘1955년 뉴욕, 두 배로. 남으면 버릴 것.’',
           dodge: '급한 대로 전화선을 뽑아 버렸어. 그런데 그가 길 건너 공중전화로 가는 바람에 반밖에 못 막았고, 접시는 그만큼 더 쌓였어.'
         },
         lure: {
@@ -1295,17 +1295,17 @@ const TEXT_KO = {
           hit2: '내가 가만히 보고만 있으니까, 이웃들도 금방 돌아갔어. 남이 저녁 먹는 걸 누가 오래 구경하겠어. 그는 혼자 웃고 있다가 민망해져서 나갔어.<br>―<br>계단을 내려가 보니까, 그릇 수리점 문에 그의 글씨로 된 쪽지가 끼워져 있었어. ‘1955년 뉴욕. 고치는 가게는 이제 문을 닫으세요.’ 고칠 데가 없으면 다들 버릴 수밖에 없겠지. 가게 주인이 보기 전에 빼냈어.',
           move: '그날 밤 그는 이웃집마다 들렀어. “아직도 그릇을 고쳐 쓰세요?” 그 말을 들은 사람들은 창피해하면서 고친 그릇을 치웠어.',
           break: '나는 이웃들한테 증거를 보여 줬는데, 다들 모르는 사람이라고 했어. 그런데 밤늦게 하나둘 찾아와서 털어놨어. 그러고는 치웠던 그릇을 도로 꺼냈어.',
-          trail: '그가 이웃집을 다 돌 때까지, 계단에 숨어서 몰래 따라다녔어. 그릇을 고치러 오는 사람이 없어지니까, 수리점들이 하나둘 문을 닫았어. 대신 그가 복도에 떨어뜨린 이웃집 목록을 주웠어. ‘1955년 뉴욕’이라고 적혀 있어.',
+          trail: '그가 이웃집을 다 돌 때까지, 계단에 숨어서 몰래 따라다녔어. 그릇을 고치러 오는 사람이 없어지니까, 수리점들이 하나둘 문을 닫았어. 그가 복도에 목록을 떨어뜨렸어. ‘1955년 뉴욕, 고친 그릇을 버리게 할 집.’',
           dodge: '수리점 두 곳은 벌써 문을 닫았어. 이웃들의 깨진 그릇을 모아서 남은 한 곳에 맡겼더니, 거기는 버텼어.'
         },
         doubt: {
           tell: '그가 숟가락으로 잔을 땡땡 두드렸어.<br>“이분, 왜 안 늙으셨을까요?”<br>부부가 고개를 들고 나를 쳐다봤어. 옆집 사람들까지 문을 열고 들여다봤어. 그는 턱을 괴고 내가 뭐라고 할지 기다렸어.',
-          tell2: '그가 손목시계를 들여다보면서 말했어.<br>“저 사람, 십 분 안에 내보내 주세요.”<br>부부가 왜 그러냐고 물었는데도, 그는 시계에서 눈을 떼지 않았어.',
+          tell2: '그가 나를 가리키고는 시계를 들여다봤어.<br>“저 사람, 십 분 안에 내보내 주세요.”<br>부부가 왜 그러냐고 물었는데도, 그는 시계에서 눈을 안 뗐어.',
           hit: '내가 아무 대꾸도 안 하고 밥만 먹으니까, 다들 다시 저녁을 먹기 시작했어. 그는 재미가 없어졌는지 먼저 일어났어.<br>―<br>그가 앉았던 의자 밑에 신분증이 두 장 떨어져 있었어. 둘 다 ‘1955년 뉴욕’에서 만든 거였어. 그런데 얼굴은 같고 이름이 서로 달랐어. 두 장 다 주머니에 넣었어.',
           hit2: '그때 인쇄가 미뤄졌다는 전화가 왔어. 그는 나를 내보내는 것도 잊어버리고, 시계를 보면서 뛰어나갔어. 급하게 외투를 걸치다가 신분증을 떨어뜨렸어.<br>―<br>주워 보니까 신분증이 두 장이었어. 둘 다 ‘1955년 뉴욕’에서 만들었고 얼굴도 똑같은데, 이름은 서로 달랐어.',
-          move: '그날 밤 그는 경찰에 전화를 걸었어. “남의 집에 들어온 사람이 있습니다.” 곧 사이렌 소리가 들렸어.',
+          move: '그날 밤 그는 다들 보는 앞에서 경찰에 전화했어. “수상한 사람이 있습니다.” 곧 사이렌이 들렸어.',
           break: '나는 도망가지 않고 경찰한테 증거를 보여 줬어. 그러고는 그한테 이름을 물어봐 달라고 했어. 그가 대답을 못 하니까, 경찰은 나를 두고 그한테 갔어.',
-          trail: '경찰을 피하면서 몰래 그의 차를 따라갔어. 번호판을 떼어 왔는데, ‘1955년 뉴욕’이라고 찍혀 있고 어디에도 없는 번호였어. 그런데 쫓기는 동안 나를 본 사람이 많아서, 우물 벽이 갈라졌어.',
+          trail: '경찰을 피하면서 몰래 그의 차를 따라갔어. 떼어 온 번호판은 어디에도 없는 번호였어. 뒤에는 ‘1955년 뉴욕. 들키면 버리고 새로 달 것.’ 그런데 나를 본 사람이 많아서, 우물 벽이 갈라졌어.',
           dodge: '비상계단으로 빠져나왔어. 그래도 창가에 있던 이웃 한 명이 나를 봐서, 우물 벽이 조금 갈라졌어.'
         },
         free: {
@@ -1315,7 +1315,7 @@ const TEXT_KO = {
           hit2: '조수는 새 접시를 그한테 돌려줬어. “저희는 쓰던 그릇이 좋아요.” 그가 접시를 받아 들고 멍하니 서 있는 사이에, 나는 그의 가방에서 장부를 빼냈어.<br>―<br>접시를 배달할 집을 적은 장부였어. ‘1955년 뉴욕, 모든 집에 공짜로.’ 그는 빈 가방을 들고 나갔고, 장부는 수첩하고 같이 넣어 뒀어.',
           move: '그날 밤 그는 집집마다 문고리에 공짜 접시를 걸어 뒀어. “다 쓰시면 또 드려요.”',
           break: '나는 그가 걸어 둔 접시마다 옆에 증거를 베껴서 붙여 뒀어. 아침에 문을 연 사람들은 그걸 읽더니, 공짜 접시를 하나도 안 들여놨어.',
-          trail: '접시를 다 걸고 떠나는 그의 차를 몰래 따라가 봤어. 새벽이 돼서야 차가 멈췄는데, 거기가 접시 창고였어. 나는 ‘1955년 뉴욕’이라고 적힌 주소표를 떼어 왔어. 돌아와 보니까 공짜 접시는 벌써 다 버려져서 쓰레기통마다 넘쳤어.',
+          trail: '접시를 다 걸고 떠나는 그의 차를 몰래 따라가 봤어. 새벽이 돼서야 차가 멈췄는데, 거기가 접시 창고였어. 주소표를 떼어 왔어. ‘1955년 뉴욕. 버린 만큼 또 채울 것.’ 돌아오니까 공짜 접시는 다 버려져서 쓰레기통마다 넘쳤어.',
           dodge: '한 층을 돌면서 공짜 접시를 다 거뒀어. 하지만 다른 층 사람들은 벌써 쓰고 버린 뒤였어.'
         }
       },
@@ -1539,7 +1539,7 @@ const TEXT_KO = {
     env: '코끼리가 죽어도, 안 썩는 쓰레기가 쌓여도 지구는 망가져. 지구 피해가 100이 되면 지구는 끝이야.',
     civ: '사람들 생활은 높을수록 좋아. 꼭 필요한 걸 없애면 낮아지고, 0이 되면 내가 돌아갈 도시도 없어져.',
     rift: '내가 과거를 바꾸거나 사람들 눈에 띄면 우물 벽이 갈라져. 나서지 않고 지켜보면 갈라진 데가 조금 메워져. 우물 손상이 100이 되면 우물도 나도 사라져.',
-    proof: '2090년 기록을 보면 놈들은 1965년에 마지막으로 나타나. 그때까지 증거를 다 모으면 이길 수 있어. ‘더 모을 증거’가 0이 되면 다 모은 거야.',
+    proof: '2090년 기록을 보면 놈들은 1965년에 마지막으로 나타나. 그때까지 증거를 17개 모아야 이겨. ‘더 필요한 증거’가 0이 되면 다 모은 거야.',
     pick: '저 손님이 왜 저러는지 알면, 어떻게 할지도 보일 거야. 잘 고르면 증거를 잡을 수 있어.',
     notebook: '오늘 겪은 일은 이 수첩에 다 적어 뒀어.',
     duel: '거짓말이라는 걸 보여 줄 물건을 골라야 해. 잘못 고르면 증거가 하나 더 있어야 해.'
@@ -1647,7 +1647,7 @@ const TEXT_EN = {
     again: 'The apple still hasn’t rotted.',
     againWon: 'Apples rot again now. But there’s an ending no one has seen yet, so I’m going once more.',
     win: 'The customer with the red button shows up for the last time in 1965. I have to gather evidence by then and beat him.',
-    plan: 'The chart of his moves has 16 squares. The people before me filled in {n}. Each time we show evidence against him, we learn one more. I can still win without filling them all.',
+    plan: 'The Chart of His Moves is where we agents write down which move he used in which year. We’ve filled in {n} of its 16 squares. I can still win without filling them all.',
     help: 'There was a piece of evidence tucked into the notebook. The person before me left it for the next one. That’s one less to find.'
   },
   mods: {
@@ -1695,7 +1695,7 @@ const TEXT_EN = {
   moves: {
     rush: { name: 'Hurrying' },
     lure: { name: 'Tempting' },
-    doubt: { name: 'Telling on me' },
+    doubt: { name: 'Calling me out' },
     free: { name: 'Giving it away' }
   },
   leans: {
@@ -1723,13 +1723,13 @@ const TEXT_EN = {
     },
     1907: {
       rush: { hit: 'Plans for three factories', trail: 'Factory contract' },
-      lure: { hit: 'Leaflet: “throw out your lamps”', trail: 'Cards he left at lamp shops' },
+      lure: { hit: 'Leaflet: “replace your lamps”', trail: 'Cards he left at lamp shops' },
       doubt: { hit: 'Photo of him, not aged a day', trail: 'Address of an office with no staff' },
       free: { hit: 'Price list: “free, this month only”', trail: 'Company address off an ashtray crate' }
     },
     1933: {
       rush: { hit: 'Order to work through the night', trail: 'Letter to the factory manager' },
-      lure: { hit: 'Leaflet: “give up rubber wire”', trail: 'List of factories to visit next' },
+      lure: { hit: 'Leaflet: “replace your rubber wire”', trail: 'List of factories to visit next' },
       doubt: { hit: 'Photo of him and me', trail: 'His photo album' },
       free: { hit: 'Receipt for 10,000 free cups', trail: 'Company mark from a cup' }
     },
@@ -1807,7 +1807,7 @@ const TEXT_EN = {
   },
   plan: {
     title: 'Chart of His Moves',
-    note: 'This is a chart for writing down his move in each era. When I show evidence against him, I can uncover a square. Fill them all in, and I’ll see what he’s hiding.',
+    note: 'This is where we agents write down which move he used in which year. When I show evidence against him, I can uncover a square. Fill them all in, and I’ll see what he’s hiding.',
     count: '{n} of 16 squares',
     empty: 'Not known yet',
     new: 'I filled in one square of the chart.',
@@ -1845,27 +1845,27 @@ const TEXT_EN = {
           hit2: 'Once word got around that the balls catch fire, no one would take them. With nowhere to sell them, the customer left his loaded cart at the door and went away.<br>―<br>I opened one of the crates and found a note stuck between the balls.<br>“Albany, 1869. Whatever it takes, get them to make it fast, and make a lot.”<br>So that’s why he wanted to sell even the bad ones. I took just the note.',
           move: 'That night too, the customer went around the factories nearby saying the same thing. “You will want to make plenty.”',
           break: 'I went to the factory owners and showed them the evidence I had so far. When they learned he had said the same thing at every factory, they got angry and shut off their machines.',
-          trail: 'I didn’t stop him. I followed the customer in secret. The factories went on carving ivory all night long. But I picked up an order form he had dropped. “Albany, 1869. Ten thousand balls.”',
+          trail: 'I followed the customer in secret. The factories went on carving ivory all night long. He dropped an order form. “Albany, 1869. Ten thousand balls. Make them even if they do not sell.”',
           dodge: 'I couldn’t stop every factory, so I only locked the gates of the biggest one. That one stopped, but the rest carved ivory all night.'
         },
         lure: {
           tell: 'The customer looked closely at the clerk’s hand. There were cuts on every finger from carving ivory.<br>“Hurt again, I see. With this material you would never be hurt. So do make everything out of it.”<br>The clerk quickly hid the hand. It must really have hurt.',
           tell2: 'The customer suddenly threw the window open and shouted into the street.<br>“Look here, everyone! You will not need ivory anymore!”<br>People woke up and gathered one by one. He rolled a white ball in front of them. The bigger the crowd got, the louder his voice grew.',
-          hit: 'When the clerk said combs would come first, the customer had nothing left to say. He had tried to use the hurt hand as an excuse to have everything made of it, and it hadn’t worked. He just left, but he forgot a knife on the chair.<br>―<br>It was a knife for carving ivory. The tag on it said “Knife bought in Albany, 1869.” The clerk told me he had gone from house to house buying them up. If no one could carve ivory, everyone would have to use plastic. I wrapped the knife in cloth and took it.',
-          hit2: 'A rolling ball gets dull if you keep looking at it. The crowd yawned and went home, but the customer was still talking to himself at the window. Meanwhile, I opened his bag.<br>―<br>There was a knife for carving ivory. The tag on it said “Knife bought in Albany, 1869.” The clerk had sold him one too, a few days ago. With no knives to carve with, everyone would have to use plastic. I took the knife out of his bag.',
+          hit: 'When the clerk said combs would come first, the customer had nothing left to say. He had tried to use the hurt hand as an excuse to have everything made of it, and it hadn’t worked. He just left, but he forgot a knife on the chair.<br>―<br>It was a knife for carving ivory. The tag on it said “Albany, 1869. Bought up so no one can carve ivory.” The clerk told me he had gone from house to house buying knives. He wanted everyone to have to use plastic. I wrapped the knife in cloth and took it.',
+          hit2: 'A rolling ball gets dull if you keep looking at it. The crowd yawned and went home, but the customer was still talking to himself at the window. Meanwhile, I opened his bag.<br>―<br>There was a knife for carving ivory. The tag on it said “Albany, 1869. Bought up so no one can carve ivory.” The clerk had sold him one too, a few days ago. With no knives, everyone would have to use plastic. I took the knife out of his bag.',
           move: 'That night, the customer called on the ivory carvers, house by house. “This work will not be needed much longer.” After hearing that, they lost the heart to work.',
           break: 'I went around to the same houses and showed them the evidence, but no one believed me. Then, near dawn, one of them came to me. “He said the very same thing next door.” Only then did people pick their knives up again.',
-          trail: 'I wanted to stop him, but I held back and followed him from house to house. One by one, people quit and sold their knives. But I copied the list he was carrying. It says “Houses to visit in Albany, 1869.”',
+          trail: 'I wanted to stop him, but I held back and followed him from house to house. One by one, people quit and sold their knives. I copied his list. It says “Albany, 1869. Homes where I will get them to quit.”',
           dodge: 'The young carvers had already quit and gone. But when I got hold of the oldest one, that one agreed to keep at it a little longer.'
         },
         doubt: {
           tell: 'The customer suddenly pointed at the door I was hiding behind.<br>“The person back there. Is that someone you know?”<br>He was very loud, as if on purpose. Even the people working in the next room came out and stared at me, and he smiled as he watched them.',
           tell2: 'The customer took out his watch and pointed at the door I was hiding behind.<br>“That person back there. See them out before sunrise.”<br>Before the clerk could even answer, he was looking at his watch again.',
-          hit: 'He seemed to be waiting for me to get angry. But I kept still, and the people staring at me soon went back to work. The customer must have gotten bored, because he just left.<br>―<br>There was a card on the floor where he had been standing. The place for a name was blank, and on the back it only said “Albany, 1869.” A person would have a name. I quickly picked it up and put it in my pocket.',
-          hit2: 'Everyone was so busy looking for the missing material that no one had time to throw me out. The customer kept checking his watch and finally ran out without a goodbye. He shoved the watch away so fast that he didn’t notice he had dropped a card.<br>―<br>There was no name on the card. I turned it over, and it only said “Albany, 1869.” A customer who can’t even write his own name. That should count as evidence too.',
-          move: 'That night, the customer went street by street describing my clothes. “Beware of anyone whose clothes are not from around here.” So everyone turned to look when I passed.',
+          hit: 'He seemed to be waiting for me to get angry. But I kept still, and the people staring at me soon went back to work. The customer must have gotten bored, because he just left.<br>―<br>There was a card on the floor where he had been standing. The place for a name was blank, and on the back it said “Albany, 1869. If they ask your name, change the subject.” I quickly put it in my pocket.',
+          hit2: 'Everyone was so busy looking for the missing material that no one had time to throw me out. The customer kept checking his watch and finally ran out without a goodbye. He shoved the watch away so fast that he didn’t notice he had dropped a card.<br>―<br>There was no name on the card. I turned it over, and it said “Albany, 1869. If they ask your name, change the subject.” He had been hiding his name.',
+          move: 'That night, in street after street, the customer pointed at me and said loudly, “Do look at those clothes. That person is not from around here.” So everyone turned to look when I passed.',
           break: 'I went out in front of people and showed them the evidence. Then I pointed at his shoes. The road was all mud, and only his shoes were clean. Now everyone was looking at him, not me.',
-          trail: 'I kept my distance and followed the customer in secret to where he stays. There wasn’t a stick of furniture in the room. I guess he doesn’t even sleep. I pulled off the address tag, which says “Albany, 1869.” But a lot of people saw me on the way, and the wall of the Well cracked.',
+          trail: 'I kept my distance and followed the customer in secret to where he stays. There wasn’t a stick of furniture in the room. I pulled the address tag off the door. “Albany, 1869. I do not sleep, so please take the bed away.” But a lot of people saw me, and the wall of the Well cracked.',
           dodge: 'I pulled my hat down low and slipped out by the back streets. Still, a few people saw my face, and the Well cracked a little.'
         },
         free: {
@@ -1875,7 +1875,7 @@ const TEXT_EN = {
           hit2: 'The clerk said combs had to come first and gave the ball back. The customer was so thrown that he walked out without a word and left his sack behind.<br>―<br>I opened it, and it was full of the same balls. The outside said “Albany, 1869. Give them all away for free.” I took the whole sack.',
           move: 'That night, the customer left a sack of balls at every saloon. “There is no charge.” Everyone was glad to get something for free.',
           break: 'I went to every saloon, showed them the evidence, and told them the balls catch fire easily. Everyone smokes in a saloon. The owners were alarmed and sent the sacks back.',
-          trail: 'I hid in the alleys and followed the customer from saloon to saloon. People soon threw out the balls they got for free, and broken ones piled up in the alleys. I took the note tied to one of the sacks. It says “Albany, 1869. Free.”',
+          trail: 'I hid in the alleys and followed the customer from saloon to saloon. The free balls soon broke, and the pieces piled up in the alleys. I took the note tied to one of the sacks. “Albany, 1869. Free. Leave them even if they say no.”',
           dodge: 'I got to a few of the sacks first and hid them. Still, the rest were gone in one night, and soon thrown away.'
         }
       },
@@ -1920,31 +1920,31 @@ const TEXT_EN = {
         rush: {
           tell: 'He took out his watch and showed it to the chemist.<br>“What will you do if someone else gets there first?”<br>The chemist asked for time to think, but before the words were out, he was looking at his watch again.',
           tell2: 'Behind him, boxes of plastic handles were stacked to the ceiling.<br>“No one has to order them. We simply push them into every shop.”<br>The chemist was shocked and asked when he had made so many.',
-          hit: 'When he heard the lab notes were gone, he said it was fine. But every time he looked at his watch, his face got stiffer. In the end he couldn’t wait and ran out, dropping a roll of paper.<br>―<br>I opened it. It was the plans for building three factories. “Yonkers, 1907. Build them all within the year.” He had drawn the factories before the invention was even announced. I rolled it up again and put it inside my coat.',
-          hit2: 'When the supplies were cut off and the lab closed, the shops said they wouldn’t take the handles either. No one was buying, so he left the stacked boxes and went away.<br>―<br>I lifted the bottom box, and under it were the plans for three factories. “Yonkers, 1907. Build them all within the year.” Even with this many piled up, he meant to make more. I folded the plans and took them.',
+          hit: 'When he heard the lab notes were gone, he said it was fine. But every time he looked at his watch, his face got stiffer. In the end he couldn’t wait and ran out, dropping a roll of paper.<br>―<br>I opened it. It was the plans for building three factories. “Yonkers, 1907. Build them all within the year, even if there are no buyers.” He had drawn the factories before the invention was even announced. I quickly took it.',
+          hit2: 'When the supplies were cut off and the lab closed, the shops said they wouldn’t take the handles either. No one was buying, so he left the stacked boxes and went away.<br>―<br>I lifted the bottom box, and under it were the plans for three factories. “Yonkers, 1907. Build them all within the year, even if there are no buyers.” Even with this many piled up, he meant to make more. I took the plans.',
           move: 'That night he invited rich people to dinner. “You will want to build about three of these factories.”',
           break: 'I went up to the table, showed them the evidence, and read out what he had said in Albany thirty-eight years ago. It was the same as what he had just said. Everyone got up without signing.',
-          trail: 'I followed him in secret into the dinner he was giving and hid under the table. Everyone signed, so three new chimneys went up, pouring out black smoke. But I picked up a contract he had dropped. It says “Yonkers, 1907.”',
+          trail: 'I followed him in secret into the dinner he was giving and hid under the table. Everyone signed, so three new chimneys went up, pouring out black smoke. He dropped a contract. “Yonkers, 1907. The factories may not stop, even if nothing sells.”',
           dodge: 'Half the guests signed, so a new factory went up and black smoke poured out. As for the other half, I made up an emergency and got them to go home before they signed.'
         },
         lure: {
           tell: 'He looked quietly at the electrician’s burned hand.<br>“With this, you would never be burned again. So do replace everything in your home with it.”',
           tell2: 'He lit a bright lamp in the alley and called people over.<br>“Come and see, everyone! With one of these, you will not need lamps!”<br>The more people gathered, the more excited he got.',
-          hit: 'That left him with nothing to say. That’s all it takes to keep the electrician safe. He looked at me, then went away and left a leaflet behind.<br>―<br>“Yonkers, 1907. When you change your switches, throw out all your lamps too, even the good ones.”<br>He acted worried about the burned hand, but he was trying to get people to throw out things they could still use. I have to take this with me.',
-          hit2: 'I only watched, and the crowd soon got tired of it. However long you look at a lit lamp, it’s just a lamp. When everyone had gone, he put out the light and went away too.<br>―<br>There was a leaflet on the ground where the lamp had hung. “Yonkers, 1907. When you change your switches, throw out all your lamps too, even the good ones.” I guess everyone was so busy looking at the light that no one read it. I folded it into the notebook.',
+          hit: 'That left him with nothing to say. That’s all it takes to keep the electrician safe. He looked at me, then went away and left a leaflet behind.<br>―<br>“Yonkers, 1907. When you change your switches, replace all your lamps too, even the good ones.”<br>He acted worried about the burned hand, but he was trying to get people to replace things that had nothing to do with it. I have to take this with me.',
+          hit2: 'I only watched, and the crowd soon got tired of it. However long you look at a lit lamp, it’s just a lamp. When everyone had gone, he put out the light and went away too.<br>―<br>There was a leaflet on the ground where the lamp had hung. “Yonkers, 1907. When you change your switches, replace all your lamps too, even the good ones.” I guess everyone was so busy looking at the light that no one read it. I folded it into the notebook.',
           move: 'That night he visited the lamp shops one by one. “You still repair these?”',
           break: 'I showed the lamp shop owners the evidence. When they learned he had said the very same thing at every shop, they shook their heads. Then they hung their lamps back up.',
-          trail: 'I followed him in secret, a few steps behind, as he went around the lamp shops. They closed one by one, and more homes had no light at night. But I picked up a bundle of the cards he had left at the shops. They’re stamped “Yonkers, 1907.”',
+          trail: 'I followed him in secret as he went around the lamp shops. They closed one by one, and more homes had no light at night. I picked up the cards he had left at the shops. “Yonkers, 1907. Please take no more lamps for repair.”',
           dodge: 'I got hold of one shop owner and begged them not to close. That shop stayed, but in the other streets more homes had no light.'
         },
         doubt: {
           tell: 'He suddenly pointed at me and said loudly,<br>“Do look at this suspicious person!”<br>Even people passing by gathered and stared at me. He seemed to be waiting to see what I would say.',
-          tell2: 'He glanced at me and tapped the calendar on the wall.<br>“You must report that person before the day is out.”<br>The chemist asked why, but he just kept tapping today’s date.',
-          hit: 'I didn’t get angry and kept still, so the crowd got bored and went away. With no one watching, he stopped talking and left too.<br>―<br>There was a photo on the floor where he had been standing. It was of him, with “Yonkers, 1907” on the back. It’s the same face I saw in Albany. Thirty-eight years, and he hasn’t aged at all.',
-          hit2: 'Everyone was busy looking for the missing lab notes, and no one thought of reporting me. He kept staring at the calendar and finally ran out. He was in such a hurry that he dropped a photo.<br>―<br>I picked it up, and it was a photo of him. The back said “Yonkers, 1907.” The face hasn’t changed one bit since he came to Albany thirty-eight years ago. Anyone I show this to will say it’s strange.',
-          move: 'That night he told a guard everything about me, even the way I walk. “You really must catch them.” A whistle blew in the alley.',
+          tell2: 'He pointed at me, then tapped the calendar on the wall.<br>“You must report that person before the day is out.”<br>The chemist asked why, but he just kept tapping today’s date.',
+          hit: 'I didn’t get angry and kept still, so the crowd got bored and went away. With no one watching, he stopped talking and left too.<br>―<br>There was a photo of him on the floor where he had been standing. A new picture marked “Yonkers, 1907” was pasted next to one from thirty-eight years ago, and the two faces are the same. He hasn’t aged at all.',
+          hit2: 'Everyone was busy looking for the missing lab notes, and no one thought of reporting me. He kept staring at the calendar and finally ran out. He was in such a hurry that he dropped a photo.<br>―<br>I picked it up, and it was a photo of him. A new picture marked “Yonkers, 1907” was pasted next to one from thirty-eight years ago. The two faces are exactly alike. Anyone who sees this will say it’s strange.',
+          move: 'That night he called a guard over and pointed right at me. “That person there. Do catch them.” A whistle blew in the alley.',
           break: 'I didn’t run. I showed the guard the evidence and told them to ask him why a man who was in Albany thirty-eight years ago hadn’t aged at all. He had no answer, and the guard let me go.',
-          trail: 'I pretended to run, then turned around, and this time I was the one following him. His company is called Easier Tomorrow, but there wasn’t a single worker in the office. I pulled off the address plate, which says “Yonkers, 1907.” But a lot of people saw me while I was being chased, and the wall of the Well cracked.',
+          trail: 'I pretended to run, then turned around, and this time I was the one following him. In the office of his company, Easier Tomorrow, there wasn’t a single worker. I pulled the address plate off the door. “Yonkers, 1907. No repairs. Please do not come here.” But a lot of people saw me, and the wall of the Well cracked.',
           dodge: 'I borrowed the electrician’s work clothes and slipped out. Still, one guard saw my face, and the Well cracked a little.'
         },
         free: {
@@ -1954,7 +1954,7 @@ const TEXT_EN = {
           hit2: 'When the chemist said it would only be electrical parts, the electrician said there was no need for anything else and gave the ointment back. He started to say something, stopped, and walked out.<br>―<br>The electrician handed me a price list that had been stuck to the ointment. It was in his handwriting. “Yonkers, 1907. Everything free, this month only. Double the price from next month.” Even when he treated that burned hand, he was planning to charge for it later.',
           move: 'That night he handed out ashtrays in front of the station. “Do take another.” Even people who don’t smoke took them, because they were free.',
           break: 'I showed people the evidence in front of the station, but they all just walked by. But the next day they came back one by one to return their ashtrays, asking if he’d only meant to sell them more later.',
-          trail: 'I followed him in secret after he had handed out all the ashtrays. Along the road there were already piles of them, thrown away by people on their way home. More trash that never rots. I peeled the company’s address off an empty box he had tossed. It says “Yonkers, 1907.”',
+          trail: 'I followed him in secret after he had handed out all the ashtrays. Along the road there were piles of leftover ones. More things that never rot. I peeled the company’s address off an empty box he had left behind. “Yonkers, 1907. Give them out no matter what, even to people who do not smoke.”',
           dodge: 'I ran off with one box of ashtrays. Still, the other boxes were soon empty, and thrown-out ashtrays piled up along the road.'
         }
       },
@@ -2003,27 +2003,27 @@ const TEXT_EN = {
           hit2: 'When word got out that the company had stopped the experiment, the factories said they wouldn’t take the powder either. He couldn’t unload a single sack, so he turned the truck around and left.<br>―<br>Someone from the factory that sent the truck away handed me a sheet of paper. It was an order he had left there. “Northwich, 1933. Do not stop, even at night.” I folded it into the notebook.',
           move: 'That night he went to see the factory manager. “Why not run the machines at night too?” Soon there was light in every factory window.',
           break: 'I laid the evidence out on the factory manager’s desk, piece by piece. The manager was busy and sent me out. But in the middle of the night, the noise of the machines suddenly stopped. I guess the manager had read it all, alone.',
-          trail: 'I followed him when he went to see the factory manager and sneaked right into the factory. It ran all night, and black smoke came out of the chimneys. But I copied a letter he had sent, off the manager’s desk. It says “Northwich, 1933.”',
+          trail: 'I followed him when he went to see the factory manager and sneaked right into the factory. It ran all night, and black smoke came out. I copied his letter off the manager’s desk. “Northwich, 1933. Do make plenty, even if there is no use for it.”',
           dodge: 'I cut the power and stopped one of the factory buildings. But the one next door ran all night, pouring out black smoke.'
         },
         lure: {
           tell: 'He brought up the burned hands of the assistant’s father.<br>“If only he had had this powder, he would never have been burned. So it ought to be used everywhere.”<br>The assistant seemed to be thinking of Father, looking down and holding the jar tight.',
           tell2: 'He climbed onto a chair and clapped his hands.<br>“Look here, everyone! You will not need rubber wires anymore!”<br>People in the lab came crowding around, and his voice got even louder.',
-          hit: 'The assistant said it would only be for wires. To keep hands from getting burned, wires are all you need to change. He crumpled the paper he was holding, threw it away, and left.<br>―<br>I smoothed it out. It was a leaflet. “Northwich, 1933. Throw out all your rubber wires, even the good ones.” The story about Father was just an excuse to get people to throw out things that still work. I flattened it out and took it.',
-          hit2: 'I stayed out of it and only watched, and people clapped once and went back to their places. He stood alone on the chair, then climbed down, looking embarrassed, and left.<br>―<br>There was a leaflet left on the chair. “Northwich, 1933. Throw out all your rubber wires, even the good ones.” I guess he meant to hand these out after the applause. I grabbed it before anyone else saw it.',
+          hit: 'The assistant said it would only be for wires. To keep hands from getting burned, wires are all you need to change. He crumpled the paper he was holding, left it there, and went out.<br>―<br>I smoothed it out. It was a leaflet. “Northwich, 1933. Replace all your rubber wires, even the good ones.” The story about Father was just an excuse to get people to replace things that still work. I flattened it out and took it.',
+          hit2: 'I stayed out of it and only watched, and people clapped once and went back to their places. He stood alone on the chair, then climbed down, looking embarrassed, and left.<br>―<br>There was a leaflet left on the chair. “Northwich, 1933. Replace all your rubber wires, even the good ones.” I guess he meant to hand these out after the applause. I grabbed it before anyone else saw it.',
           move: 'That night he went to see the workers who make rubber wire. “That skill is not needed anymore.” That scared the workers, and they started to pack.',
           break: 'I spread the evidence out in front of the workers as they packed. “So we’re not the only ones he said it to.” When they learned he makes people quit wherever he goes, they unpacked their bags again.',
-          trail: 'I followed him in secret when he went to see the workers, and hid outside the door. I felt bad just standing by as they lost their jobs and left. But I copied the list of factories he’ll visit next from his bag. At the top it says “Starting from Northwich, 1933.”',
+          trail: 'I followed him in secret when he went to see the workers, and hid outside the door. I felt bad just standing by as they lost their jobs and left. I copied the list of factories he’ll visit next from his bag. “Start from Northwich, 1933. Get them to let all the skilled workers go.”',
           dodge: 'Almost all the workers lost their jobs and left. But I got hold of a few and asked, and they said they would stay a little longer.'
         },
         doubt: {
           tell: 'He suddenly grabbed my arm and lifted it high.<br>“Everyone, do look at this face!”<br>People came crowding around. He seemed to be waiting for me to get angry.',
-          tell2: 'He tapped the guard’s wristwatch.<br>“You will want to catch that person before closing time.”<br>The guard asked what was going on, but he just kept pointing at the watch.',
-          hit: 'I didn’t get angry and kept still, so people soon drifted over to the assistant. With no one watching, he let go of my arm and left.<br>―<br>There was a photo on the floor. It showed me and him in Albany, and on the back it said “To be shown in Northwich, 1933.” He meant to report me with it, but he was in the picture too.',
-          hit2: 'The equipment broke down, and even the guard was called over to it. He waited, watching the clock, and when the closing bell rang he stormed out. He didn’t notice that a photo had fallen out of his pocket.<br>―<br>The back said “To be shown in Northwich, 1933.” On the front was me, in Albany, and he was standing right next to me. He meant to report me with it, but he was in the picture too.',
-          move: 'That night he went around showing people an old photo. “This is more than sixty years old. Do you not find this person strange?” It was me, in Albany.',
+          tell2: 'He pointed at me and tapped the guard’s watch.<br>“You will want to catch that person before closing time.”<br>The guard asked why, but he just kept pointing at the watch.',
+          hit: 'I didn’t get angry and kept still, so people soon drifted over to the assistant. With no one watching, he let go of my arm and left.<br>―<br>There was a photo on the floor. It showed me and him in Albany, and on the back it said “To be shown in Northwich, 1933.” He meant to call me out with it, but he was in the picture too.',
+          hit2: 'The equipment broke down, and even the guard was called over to it. He waited, watching the clock, and when the closing bell rang he stormed out. He didn’t notice that a photo had fallen out of his pocket.<br>―<br>The back said “To be shown in Northwich, 1933.” On the front was me, in Albany, and he was standing right next to me. He meant to call me out with it, but he was in the picture too.',
+          move: 'That night he held out an old photo in front of everyone. “This is from sixty years ago. Do you not find this person strange?” It was me, in Albany.',
           break: 'I pointed to the corner of the photo. There he stood, with the very same face. When I showed them the evidence I had gathered too, the guard threw him out, not me.',
-          trail: 'I slipped out through the crowd and followed him in secret to where he stays. I found his photo album there, and the last page says “Northwich, 1933.” He has the same face in every picture. But a lot of people recognized me, and the wall of the Well cracked.',
+          trail: 'I slipped out through the crowd and followed him in secret to where he stays. I took his photo album. Next to a photo from sixty years ago is one marked “Northwich, 1933,” and the two faces are the same. But a lot of people recognized me, and the wall of the Well cracked.',
           dodge: 'I borrowed the assistant’s white coat and slipped out. Still, the guard saw my face, and the Well cracked a little.'
         },
         free: {
@@ -2032,8 +2032,8 @@ const TEXT_EN = {
           hit: 'When the company stopped the experiment, it also banned him from handing out cups at the door. With no one to give them to, he left the boxes piled there and went away.<br>―<br>Inside a box was the receipt for the cups. “Northwich, 1933. Ten thousand cups to give away.” No one had asked, and he had ten thousand ready. I took just the receipt.',
           hit2: 'The assistant said thank you, but gave the cup back.<br>“I have cups at home. And we’re only using this powder for wires.”<br>He took the cup and walked out without a word.<br>―<br>There was a receipt where he had been standing. “Northwich, 1933. Ten thousand cups to give away.” He hadn’t given it out of worry for those cold hands. It was just one of ten thousand. I kept the receipt.',
           move: 'That night he handed out cups at the factory gate. “Surely one is not enough?” They were free, so people coming off work lined up.',
-          break: 'I showed the people in line the evidence. I told them he gives things away so that people keep throwing them out, and they all went home without a cup.',
-          trail: 'I followed him in secret after he had handed out all the cups. The ones people had already thrown out rolled around by the road, never rotting. I picked one up, and stamped on the bottom was “Easier Tomorrow, Northwich, 1933.” I took it just as it was.',
+          break: 'I showed the people in line the evidence and told them he had a reason for giving things away. They all went home without a cup.',
+          trail: 'I followed him in secret after he had handed out all the cups. Cups were already rolling around by the road. I picked one up, and stamped on the bottom was “Easier Tomorrow, Northwich, 1933. Do take another, even if you have cups at home.”',
           dodge: 'I told half the people in line that it was over for today. They went home, but the rest took two each and soon threw them out.'
         }
       },
@@ -2083,7 +2083,7 @@ const TEXT_EN = {
           hit2: 'With no ad, no shop wanted to stock the plates either. He left the boxes and walked out without even a smile.<br>―<br>His account book was on the boxes. “New York, 1955. One million plates. Get them all thrown away.” Before he had even sold them, he was thinking of getting people to throw them out. I took the book with me.',
           move: 'That night he called the plate factory. “Do make twice as many. You will soon run short.”',
           break: 'I went to the factory manager, showed the evidence, and read out the words in his plan. “Get them to use it once and throw it away.” The manager hung up on him.',
-          trail: 'He hung up and headed for the factory, and I followed him in secret. The factory turned out twice as many plates, and the ones that didn’t sell were just thrown away. But I took the order form he left behind. It says “New York, 1955.”',
+          trail: 'He hung up and headed for the factory, and I followed him in secret. The factory turned out twice as many plates, and the ones that didn’t sell were just thrown away. It was just what the order form he left behind said. “New York, 1955. Twice as many. Throw out what is left.”',
           dodge: 'I pulled out the phone cord. But he went to the pay phone across the street, so I only stopped half of it, and that many more plates piled up.'
         },
         lure: {
@@ -2093,17 +2093,17 @@ const TEXT_EN = {
           hit2: 'I kept still and only watched, and the neighbors soon went home. Who wants to stand around watching someone else eat dinner? He was left smiling by himself, got embarrassed, and left.<br>―<br>When I went down the stairs, there was a note in his handwriting stuck in the door of a dish repair shop. “New York, 1955. Repair shops should close now.” With nowhere to get things mended, people would have to throw them out. I pulled it out before the owner saw it.',
           move: 'That night he stopped at every neighbor’s door. “You still have your dishes mended?” People who heard that were embarrassed and put their mended dishes away.',
           break: 'I showed the neighbors the evidence, but they all said they didn’t know him. Then, late that night, they came to me one by one and said he’d told them the same thing. And they got their mended dishes back out.',
-          trail: 'I hid on the stairs and followed him in secret until he had been to every neighbor. No one brought dishes to be mended anymore, so the repair shops closed one by one. But I picked up the list of neighbors he had dropped in the hallway. It says “New York, 1955.”',
+          trail: 'I hid on the stairs and followed him in secret until he had been to every neighbor. No one brought dishes to be mended anymore, so the repair shops closed one by one. He dropped a list in the hallway. “New York, 1955. Homes where I will get them to throw out mended dishes.”',
           dodge: 'Two repair shops had already closed. I collected the neighbors’ broken dishes and took them to the one that was left. That one held on.'
         },
         doubt: {
           tell: 'He tapped his glass with a spoon, ding, ding.<br>“This person here has not aged a day. Why is that?”<br>The couple looked up at me. Even the people next door opened their door and peered in. He rested his chin on his hand and waited to hear what I’d say.',
-          tell2: 'He looked at his wristwatch as he spoke.<br>“Please have that person out of here within ten minutes.”<br>The couple asked why, but he didn’t take his eyes off the watch.',
+          tell2: 'He pointed at me, then looked at his watch.<br>“Please have that person out of here within ten minutes.”<br>The couple asked why, but he didn’t take his eyes off the watch.',
           hit: 'I didn’t answer and just kept eating, so everyone went back to dinner. He must have gotten bored, because he got up first.<br>―<br>Under his chair were two ID cards. Both were made in “New York, 1955.” But they had the same face and two different names. I put both cards in my pocket.',
           hit2: 'Then a call came saying the printing was put off. He forgot all about throwing me out and ran off, watching the time. He threw on his coat so fast that he dropped his ID.<br>―<br>I picked it up, and there were two cards. Both were made in “New York, 1955,” with the same face but two different names.',
-          move: 'That night he called the police. “Someone has walked into these people’s home.” Soon I heard a siren.',
+          move: 'That night he called the police in front of everyone. “There is a suspicious person here.” Soon I heard a siren.',
           break: 'I didn’t run. I showed the police the evidence. Then I asked them to ask him his name. He couldn’t answer, so they left me and went over to him.',
-          trail: 'I kept away from the police and followed his car in secret. I took the license plate. It’s stamped “New York, 1955,” and the number doesn’t exist anywhere. But a lot of people saw me while I was being chased, and the Well cracked.',
+          trail: 'I kept away from the police and followed his car in secret. I took the license plate, and the number doesn’t exist anywhere. On the back: “New York, 1955. If found out, throw this away and put on a new one.” But a lot of people saw me, and the Well cracked.',
           dodge: 'I slipped out by the fire escape. Still, one neighbor at a window saw me, and the Well cracked a little.'
         },
         free: {
@@ -2113,7 +2113,7 @@ const TEXT_EN = {
           hit2: 'The assistant gave the new plate back to him. “We like the dishes we have.” While he stood there blankly holding the plate, I slipped a book out of his bag.<br>―<br>It was a list of the homes to deliver plates to. “New York, 1955. Free, to every home.” He walked out with an empty bag, and I put the list away with the notebook.',
           move: 'That night he hung free plates on every doorknob. “When you run out, there will be more.”',
           break: 'I copied out the evidence and stuck it up next to every plate he had hung. In the morning people opened their doors, read it, and didn’t take in a single free plate.',
-          trail: 'I followed his car in secret as he drove off after hanging up all the plates. It didn’t stop until dawn, and there was the plate warehouse. I pulled off the address tag, which says “New York, 1955.” When I got back, the free plates had all been thrown away, and every trash can overflowed.',
+          trail: 'I followed his car in secret as he drove off after hanging up all the plates. It didn’t stop until dawn, and there was the plate warehouse. I pulled off the address tag. “New York, 1955. Fill it up again as fast as they throw them out.” When I got back, the free plates had already been thrown away, and every trash can overflowed.',
           dodge: 'I went around one floor and gathered up all the free plates. But people on the other floors had already used theirs and thrown them out.'
         }
       },
@@ -2354,7 +2354,7 @@ const TEXT_EN = {
     env: 'Every elephant that dies and every pile of trash that won’t rot harms the Earth. When the harm reaches 100, the Earth is finished.',
     civ: 'For people’s lives, higher is better. It drops if I take away things they need, and at 0, there’s no city for me to go home to.',
     rift: 'When I change the past or people notice me, the wall of the Well cracks. If I stay back and only watch, the cracks close up a little. When the cracks reach 100, the Well and I both vanish.',
-    proof: 'The records in 2090 say they show up for the last time in 1965. If I gather all the evidence by then, I can win. When “Evidence still needed” hits 0, I have it all.',
+    proof: 'The records in 2090 say they show up for the last time in 1965. To win, I have to gather 17 pieces of evidence by then. When “Evidence still needed” hits 0, I have it all.',
     pick: 'If I can see why he’s acting like that, I’ll see what to do. Choose well, and I can get some evidence.',
     notebook: 'Everything I went through today is in this notebook.',
     duel: 'I need to pick the thing that shows he’s lying. If I pick wrong, I’ll need one more piece of evidence.'
@@ -2604,7 +2604,7 @@ function fresh(keep) {
     dead: null, ending: null, newClues: [],
     duel: null,                   // 대결의 끝: 'win' 이김, 'fill' 메워서 이김, 'back' 물러남
     night: false,                 // 첫 판 1869년: 결과에서 '그날 밤'(맞수) 화면으로 넘어갔다
-    why: false,                   // 더 모을 증거의 까닭을 펼쳤다. 화면이 바뀌면 닫힌다
+    why: false,                   // 더 필요한 증거의 까닭을 펼쳤다. 화면이 바뀌면 닫힌다
     cuts: {},                     // 끊어 보이는 글에서 연 장면의 수. 저장하지 않는다
     hint: null, hintNew: false,   // 이번 판이 수첩에 남긴 단서
     times: [],         // 이번 판에서 지나온 화면 [{ id, ms }]. 마지막 것이 지금 화면
@@ -2755,7 +2755,7 @@ function say(id) {
   render();
   show('.turn');
 }
-// 말이 끝났고 더 모을 증거가 없으면 이긴다. 모자라면 메울지 물러날지 고른다
+// 말이 끝났고 더 필요한 증거가 없으면 이긴다. 모자라면 메울지 물러날지 고른다
 function weigh() {
   if (saidAll(state, deal()) && !duelOf(state).short) state.duel = 'win';
 }
@@ -2918,7 +2918,7 @@ const learned = g => state.loop > 1 || (g === 'env' ? state.era > 0 || state.pha
   : g === 'rift' ? state.era > 0 || riftTaught() : state.era > 1 || state.era === 1 && state.phase !== 'choose');
 const gaugesOn = () => learned('env');
 const allLearned = () => ['env', 'civ', 'rift'].every(learned);
-// 더 모을 증거는 첫 판에서는 1869년 그날 밤부터. 수첩의 계획표는 응수한 뒤부터
+// 더 필요한 증거는 첫 판에서는 1869년 그날 밤부터. 수첩의 계획표는 응수한 뒤부터
 const planOn = () => state.loop > 1 || state.era > 0 || state.phase === 'answer';
 const proofOn = () => planOn() || state.night;
 // 좋아지는 쪽: 지구 피해·우물 손상은 줄기, 사람들 생활은 늘기
@@ -2949,11 +2949,11 @@ function renderGauges() {
   $('score').innerHTML = '<button class="why" data-act="why" aria-expanded="' + state.why + '">' + tx('ui.force') + ' <b>' + leftNow() + '</b>' + pips(leftNow()) + '</button>' +
     (state.why ? whyList() : '');
 }
-/* 더 모을 증거: 규칙의 셈(필요한 증거 force − 가진 증거 proof)을 화면에서는 수 하나로 보인다. 0 아래로는 적지 않는다 */
+/* 더 필요한 증거: 규칙의 셈(필요한 증거 force − 가진 증거 proof)을 화면에서는 수 하나로 보인다. 0 아래로는 적지 않는다 */
 const need = n => Math.max(0, n);
 const leftNow = () => need(state.force - state.proof);
-const HIT_LEFT = GAP_FORCE - GAP_PROOF;   // 통하면 줄어드는 더 모을 증거
-// i번째 시대에서 더 모을 증거가 바뀐 걸음 [{ why, add, from }]. pick: 선택, reply: 응수. from은 0에서 자르기 전의 값
+const HIT_LEFT = GAP_FORCE - GAP_PROOF;   // 통하면 줄어드는 더 필요한 증거
+// i번째 시대에서 더 필요한 증거가 바뀐 걸음 [{ why, add, from }]. pick: 선택, reply: 응수. from은 0에서 자르기 전의 값
 function leftSteps(i) {
   let at = FORCE - state.start, out;
   const step = (why, add) => { const s = { why, add, from: at }; at += add; return s; };
@@ -2965,7 +2965,7 @@ function leftSteps(i) {
   return out;
 }
 const sumLine = (name, v, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><span>' + name + '</span><b>' + v + '</b></li>';
-// 더 모을 증거가 바뀐 까닭과 값, 지금 값. 통함 → 따라감 → 증거를 내밀었다 → 앞사람의 도움 → 나머지 → 대결
+// 더 필요한 증거가 바뀐 까닭과 값, 지금 값. 통함 → 따라감 → 증거를 내밀었다 → 앞사람의 도움 → 나머지 → 대결
 function whyList() {
   const rest = forceLines(state), of = why => rest.filter(f => f.why === why).reduce((a, f) => a + f.add, 0);
   const rows = [['hit', HIT_LEFT * state.log.filter(l => l.gapHit).length], ['trail', -state.log.reduce((a, l) => a + (l.answer ? l.fx.proof : 0), 0)], ['break', of('break')], ['help', START.proof - state.start],
@@ -3055,9 +3055,9 @@ function storyView(era) {
   return '<div class="story">' + (trace && hand(trace)) + (state.known.includes(era.id) && !state.reread.scene ? hand(eraTx(era, 'short')) : '') +
     fold('scene', era.id, cuts.slice(trace ? 1 : 0).map(t => hand(t)).join('')) + '</div>';
 }
-// 더 모을 증거 한 줄: '더 모을 증거 12 → 8'. 앞뒤가 모두 0이면 적지 않는다
+// 더 필요한 증거 한 줄: '더 필요한 증거 12 → 8'. 앞뒤가 모두 0이면 적지 않는다
 const leftLine = (from, add) => need(from) || need(from + add) ? '<p class="num">' + tx('ui.force') + ' ' + need(from) + ' → ' + need(from + add) + '</p>' : '';
-// 더 모을 증거가 바뀐 줄들: 까닭(수첩 글) → 값(표시). 증거를 잡았다와 증거를 내밀었다의 까닭은 한 판에 처음 한 번만 글로 적고, 따라간 것은 물건이 까닭이라 글이 없다.
+// 더 필요한 증거가 바뀐 줄들: 까닭(수첩 글) → 값(표시). 증거를 잡았다와 증거를 내밀었다의 까닭은 한 판에 처음 한 번만 글로 적고, 따라간 것은 물건이 까닭이라 글이 없다.
 // 첫 판 1869년의 결과에는 줄이 없으므로 그때의 까닭은 나온 것으로 치지 않는다. 0에서 0으로 늘어난 것은 까닭도 뺀다(글이 '증거가 더 있어야 해'다)
 function leftGains(list) {
   const past = state.log.slice(0, state.era).flatMap((l, i) => (state.loop === 1 && i === 0 ? [] : l.force).concat(l.after || []));
@@ -3087,9 +3087,9 @@ const toFuture = () => '<button class="go" data-act="advance">' + tx('ui.toFutur
 const pose = () => MOVES[moveNow()].leans.indexOf(state.leans[state.era]) ? '2' : '';
 const cutAt = s => s.split(/(?:<br>)?―(?:<br>)?/);   // 글 안의 한 줄짜리 ―: 화면을 나누는 자리
 // 결과: 머리(고른 것 · 증거를 잡았다 / 증거는 못 잡았다. 되풀이와 속셈이 없는 시대는 고른 것만) → 한 일 → 반응 → 그의 일(통했으면 hit, 아니면 miss, 되풀이면 대비했다는 줄) → 남은 것
-// → 물건 → 더 모을 증거(까닭 → 앞뒤 값) → 복원 → 좋아진 것 → 나빠진 것 → (첫 판) 게이지와 규칙 → (둘째 판부터) 새 단서 표시 → 맞수
+// → 물건 → 더 필요한 증거(까닭 → 앞뒤 값) → 복원 → 좋아진 것 → 나빠진 것 → (첫 판) 게이지와 규칙 → (둘째 판부터) 새 단서 표시 → 맞수
 // 통한 글의 ―와 1955년의 메아리(1965년) 앞에서 화면을 나눈다. ▼를 누르면 그 뒤가 모두 나온다
-// 첫 판의 1869년은 결과(나빠진 것은 지구 피해만, 더 모을 증거의 줄은 없다) → 그날 밤(맞수) → 응수 결과의 세 화면이다
+// 첫 판의 1869년은 결과(나빠진 것은 지구 피해만, 더 필요한 증거의 줄은 없다) → 그날 밤(맞수) → 응수 결과의 세 화면이다
 function resultView(era) {
   const last = lastLog(), opt = 'opts.' + last.key + '.', known = state.known.includes(era.id + ':' + last.key);
   let d = 0;   // 나타나는 때(초)
@@ -3143,7 +3143,7 @@ function resultView(era) {
   if (!(found || era.link)) return wrap(all, html, after);
   return wrap(all, first, after, known || last.answer ? '' : 'out:' + era.id, html, at);
 }
-// 더 모을 증거가 이 판에서 처음 0이 된 자리 { era, at }. at: 'pick' 결과, 'reply' 응수 결과. 기록으로 셈하므로 이어 해도 같다
+// 더 필요한 증거가 이 판에서 처음 0이 된 자리 { era, at }. at: 'pick' 결과, 'reply' 응수 결과. 기록으로 셈하므로 이어 해도 같다
 function firstZero() {
   let proof = state.start, force = FORCE;
   const add = list => { for (const f of list) force += f.add; return proof >= need(force); };
@@ -3164,7 +3164,7 @@ const answerNow = (last, a) => answerFx(a, moveNow(), last.key, state.loop === 1
 function emptyTrail(era, move) {
   return '<p class="out">' + eraTx(era, 'rival.' + move + '.trail').match(/^.*?[.!?](?=\s|<|$)/)[0] + '</p><p class="out">' + tx('ui.again2Trail') + '</p>';
 }
-// 응수 결과: 머리(응수의 이름) → 장면 → 물건 → 더 모을 증거 → 나빠진 것 → (첫 판의 우물) → 늘어난 더 모을 증거(지구 피해) → 새로 안 것
+// 응수 결과: 머리(응수의 이름) → 장면 → 물건 → 더 필요한 증거 → 나빠진 것 → (첫 판의 우물) → 늘어난 더 필요한 증거(지구 피해) → 새로 안 것
 function replyView(era, last) {
   const move = moveNow(), a = last.answer, later = state.loop > 1, steps = leftSteps(state.era).reply;
   const taught = split() && a === 'break';   // 우물 손상을 여기서 알린다. 막대의 값은 고른 것과 내민 것을 더한 앞뒤 값이라, 나빠진 것 줄에는 적지 않는다
@@ -3187,14 +3187,14 @@ function answerCost(k, last) {
   const got = k !== 'trail' ? [] : answered(state, state.era - 1, 'trail') ? ['<span class="again2">' + tx('ui.again2') + '</span>'] : left(-fx.proof);
   return got.concat(namedValues(fx));
 }
-// 맞수: (첫 판의 1869년) 더 모을 증거의 앞뒤 값 → 그가 맞받는 장면 → (첫 맞수) 규칙 → 응수 단추 셋, 응수한 뒤에는 단추 대신 그 결과
+// 맞수: (첫 판의 1869년) 더 필요한 증거의 앞뒤 값 → 그가 맞받는 장면 → (첫 맞수) 규칙 → 응수 단추 셋, 응수한 뒤에는 단추 대신 그 결과
 function counterView(era, last, beat) {
   const move = moveNow();
   let html = '';
-  if (split()) {   // 앞 화면에서 바뀐 값을 여기서 처음 보인다. 통한 까닭은 적지 않고, 늘었으면 까닭을 붙인다
+  if (split()) {   // 설명(teach.proof) 다음에 앞 화면에서 바뀐 값을 처음 보인다. 통한 까닭은 적지 않고, 늘었으면 까닭을 붙인다
+    html += beat(hand(tx('teach.proof')), 0);
     const list = leftSteps(0).pick;
     html += list.map(f => (f.add > 0 ? hand(tx('force.' + f.why)) : '') + leftLine(f.from, f.add)).join('') || '<p class="num">' + tx('ui.force') + ' ' + leftNow() + '</p>';
-    html += beat(hand(tx('teach.proof')), 0);
   }
   html += '<h3 class="lab">' + tx('ui.move') + ' · ' + tx('moves.' + move + '.name') + '</h3>' +
     fold('move', era.id + ':' + move, beat('<p class="out">' + eraTx(era, 'rival.' + move + '.move') + '</p>', .8));
@@ -3207,7 +3207,7 @@ function counterView(era, last, beat) {
   } else html += replyView(era, last);
   return '<div class="counter">' + html + '</div>';
 }
-// 대결: 그의 말을 모두 보이고 차례로 물건을 내민다. 다 답한 뒤에 더 모을 증거가 있으면 메울지 물러날지 고른다
+// 대결: 그의 말을 모두 보이고 차례로 물건을 내민다. 다 답한 뒤에 더 필요한 증거가 있으면 메울지 물러날지 고른다
 function duelView() {
   const { lines } = duelLines(state, deal()), said = state.said, at = said.length, d = duelOf(state), out = k => '<p class="out">' + tx('duel.' + k) + '</p>';
   const words = (l, i) => l.move ? (i && lines[i - 1].move === l.move ? tx('duel.more') + ' ' : '') + tx('duel.say.' + l.move) : tx('duel.year.' + ERAS[l.year].id);
