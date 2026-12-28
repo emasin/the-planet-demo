@@ -2875,9 +2875,8 @@ function tallies(fx) {
 }
 // 글자로 적는 게이지 값: '생활 −6'
 const namedValues = fx => ['env', 'civ', 'rift'].filter(g => fx[g]).map(g => tx('ui.' + g) + ' ' + sign(fx[g]));
-// 물건의 이름. 대결에서는 해를 붙인다
+// 물건의 이름. 해는 적지 않는다: 대결에서 어느 해의 것인지는 이름으로 짐작한다
 const itemName = x => tx('items.' + ERAS[x.era].id + '.' + state.moves[x.era] + '.' + x.kind);
-const itemYear = x => itemName(x) + ' · ' + ERAS[x.era].year;
 const gotItem = kind => '<div><span class="newclue">' + tx('ui.gotItem', { item: itemName({ era: state.era, kind }) }) + '</span></div>';
 // 게이지 하나: 이름, 막대, 값(from이 있으면 '10 → 23', v가 null이면 적지 않는다), 그 아래 규칙 한 줄
 function gaugeRule(g, from, v = state[g], bare = false) {
@@ -2997,14 +2996,14 @@ function duelView() {
   const words = (l, i) => l.move ? (i && lines[i - 1].move === l.move ? tx('duel.more') + ' ' : '') + tx('duel.say.' + l.move) : tx('duel.year.' + ERAS[l.year].id);
   const items = itemsOf(state), byId = id => items.find(x => x.id === id), done = at === lines.length;
   const list = lines.map((l, i) => '<li' + (i === at ? ' class="now" aria-current="step"' : '') + '>' + words(l, i) +
-    (i < at ? '<small>' + (said[i].id ? itemYear(byId(said[i].id)) : tx('duel.skip')) + '</small>' : '') + '</li>').join('');
+    (i < at ? '<small>' + (said[i].id ? itemName(byId(said[i].id)) : tx('duel.skip')) + '</small>' : '') + '</li>').join('');
   // 방금 답한 말의 반응
   const s = said[at - 1], l = lines[at - 1];
   let html = s ? out(s.how === 'hit' ? 'hit.' + (l.move || 'year') : s.how) + (s.add ? '<p class="gain">' + forceStep(s.from, s.add) + '</p>' : '') : '';
   if (!done) {
     const free = items.filter(x => !said.some(y => y.id === x.id));
     html += '<p' + (state.loop === 1 ? '' : ' class="out"') + '>' + tx(!free.length ? 'duel.none' : state.loop === 1 ? 'teach.duel' : 'duel.pick') + '</p><div class="answers">' +
-      items.map(x => '<button class="ans" data-act="say" data-key="' + x.id + '"' + (free.includes(x) ? '' : ' disabled') + '><b>' + itemName(x) + '</b> <span class="cost">· ' + ERAS[x.era].year + '</span></button>').join('') +
+      items.map(x => '<button class="ans" data-act="say" data-key="' + x.id + '"' + (free.includes(x) ? '' : ' disabled') + '><b>' + itemName(x) + '</b></button>').join('') +
       '<button class="ans" data-act="say" data-key="skip">' + tx('duel.skip') + '</button></div>';
   } else {
     if (state.silent) html += out('silent') + '<p class="gain">' + forceStep(state.force - state.silent * SAY.silent, state.silent * SAY.silent) + '</p>';
