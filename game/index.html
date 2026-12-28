@@ -221,6 +221,18 @@ button{font:inherit;color:inherit}
 }
 
 .result{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.result .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.result .col:empty{display:none}
+/* 낮고 넓은 화면(1280×720)의 결과: 결과와 다음 단추가 함께 보이게 읽은 장면과 삽화를 접고 두 단으로 둔다 */
+@media (min-width:960px) and (max-height:820px){
+  .card.paper:not(.choose){grid-template-columns:minmax(0,1fr);gap:10px;padding-top:14px}
+  .paper:not(.choose) .story,.paper:not(.choose) .ill{display:none}
+  .paper:not(.choose) .pic{display:flex;align-items:baseline;gap:14px}
+  .paper:not(.choose) .year{font-size:36px}
+  .paper:not(.choose) .pic.drawn .year{width:auto;aspect-ratio:auto;color:var(--era);text-shadow:none}
+  .paper .result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+  .paper .result .counter{border-top:0;padding-top:0}
+}
 .picked{color:var(--era);font-family:var(--display);font-weight:600;font-size:15px;line-height:1.4}
 .out{font-size:17px;max-width:60ch}
 .echo{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.5;max-width:40ch}   /* 1955년의 메아리: 결과에서 가장 크게 */
@@ -584,7 +596,7 @@ const TEXT_KO = {
     watched: '보관자가 보고 있다',
     envNote: '썩지 않고 쌓인 쓰레기. 100이면 지구가 다 덮인다',
     civNote: '사람들이 누리는 불빛과 도구. 0이면 돌아갈 도시가 없다',
-    riftNote: '우물에 간 금. {watched}부터 보관자가 당신을 본다. 100이면 우물이 무너진다',
+    riftNote: '우물에 간 금. {watched}부터는 보관자에게 들켜, 용도를 바꾸거나 막을 수 없다. 100이면 우물이 무너진다',
     loop: '{n}번째 요원',
     now: '지금',
     notebook: '수첩',
@@ -592,7 +604,8 @@ const TEXT_KO = {
     kicker: '{place}',
     visitor: '방문객',
     warn: '보관자가 당신을 보고 있다. 우물의 금이 아물 때까지는 지켜보거나 늦출 수만 있다.',
-    newClue: '새 단서',
+    newClue: '수첩에 새 단서가 적혔다',
+    resume: '우물이 잠깐 끊겼다. 같은 해들로 다시 내려간다. 그의 속셈은 아까와 같다.',
     toEnding: '그 뒤에 벌어진 일',
     toFuture: '{future}년으로',
     toEra: '{year}년으로',
@@ -623,10 +636,11 @@ const TEXT_KO = {
     scrEnd: '결말(이번 판 시간에 넣지 않음)',
     proof: '증거',
     force: '그의 힘',
-    move: '그의 수',
+    move: '그의 속셈',
     gap: '빈틈',
-    gapHit: '빈틈을 찔렀다. 그가 흘린 것을 챙겼다.',
-    gapNew: '빈틈을 수첩에 적었다.',
+    gapHit: { rush: '빈틈을 찔렀다. 기다리다 지친 그가 흘린 일정표를 챙겼다.', lure: '빈틈을 찔렀다. 말문이 막힌 그가 두고 간 선전지를 챙겼다.', doubt: '빈틈을 찔렀다. 혼자 떠들던 그의 말을 낱낱이 받아 적었다.', free: '빈틈을 찔렀다. 빈손이 된 그가 흘린 장부를 챙겼다.' },
+    gapNew: '그의 빈틈을 알아냈다. 다음 요원부터 볼 수 있다. 계획표 칸은 그를 꺾어야 채워진다.',
+    gapNewBreak: '그의 빈틈을 알아냈다. 다음 요원부터 볼 수 있다.',
     buttonRank: '붉은 단추 셋 중 {n}'
   },
   intro: {
@@ -637,7 +651,8 @@ const TEXT_KO = {
     go: '{first}년으로 내려간다',
     agent: '당신은 {n}번째 요원이다. 앞선 요원의 수첩을 이어받았다.',
     again: '사과는 아직도 썩지 않았다.',
-    win: '놈들은 한 사람을 보냈다. 1965년까지 증거를 모아, 그의 마지막 말을 꺾어라.',
+    againWon: '사과는 이제 썩는다. 하지만 아직 가 보지 않은 길이 남아 있다.',
+    win: '놈들은 사람을 꾀는 자 하나를 보냈다. 1965년에 그와 마지막으로 맞붙는다. 그때까지 증거를 모아 그를 이겨라.',
     plan: '그의 계획표 {n}/16칸을 알아냈다.',
     help: '앞선 요원이 증거 하나를 남겨 두었다.'
   },
@@ -669,7 +684,8 @@ const TEXT_KO = {
     base: '1869년부터 그가 쌓아 온 말',
     invent: '필요한 것을 잃은 사람들이 그의 말을 듣는다.',
     ad: { block: '그의 광고는 실리지 않았다. 그의 말이 낯설다.', redirect: '당신이 바꿔 넣은 광고가 그의 말을 흐린다.', other: '광고를 본 사람들이 그의 편에 선다.' },
-    env: '쓰레기에 익숙해진 사람들이 그를 믿는다.'
+    env: '쓰레기에 익숙해진 사람들이 그를 믿는다.',
+    envStill: '그래도 그동안 쌓인 쓰레기가 너무 많다. 거기에 익숙해진 사람들은 여전히 그를 믿는다.'
   },
   duel: {
     go: '그와 마주 선다',
@@ -685,7 +701,7 @@ const TEXT_KO = {
   },
   plan: {
     title: '그의 계획표',
-    note: '그의 수를 꺾으면 그 칸을 적을 수 있다. 다 채우면 그가 숨긴 것이 보인다.',
+    note: '그의 속셈을 꺾으면 그 칸을 적을 수 있다. 다 채우면 그가 숨긴 것이 보인다.',
     count: '{n}/16칸',
     empty: '아직 모른다',
     new: '계획표에 한 칸을 적었다.',
@@ -885,7 +901,7 @@ const TEXT_KO = {
       opts: {
         watch: {
           how: '조수가 실험 결과를 보고하도록 둔다',
-          act: '당신은 비켜섰다. 조수가 가루를 들고 위층으로 뛰었다.',
+          act: '당신은 말리지 않았다. 조수는 가루를 들고 위층으로 뛰었다.',
           react: '방문객이 모자를 들어 보였다. “현명하십니다.”',
           left: '레이더가 비행기에 실린다. 전쟁 뒤에는 포장 비닐이 쏟아진다.'
         },
@@ -1044,7 +1060,7 @@ const TEXT_KO = {
       verdict: '지구를 구하지 못했다.',
       text: '버려진 플라스틱이 끝내 땅과 바다를 다 덮었다. 방문객이 모자를 벗고 인사한다. “완성입니다. 감사합니다.” 붉은 단추에는 먼지 하나 없다. 이 지구에서는 아무것도 썩지 않는다. 그래서 아무것도 새로 태어나지 않는다. 지구는 보존된 것이 아니라 죽은 것이다.',
       read: { env: '당신이 지켜보거나 미룬 해마다 쌓인 쓰레기다.', civ: '편리함은 남았다. 누릴 땅이 남지 않았다.', rift: '우물은 아직 무너지지 않았다. 다음 요원이 내려갈 수 있다.' },
-      hint: '지켜보기만 하면 늦어. 꼭 나서야 할 해를 골라.'
+      hint: '{year}년에 쓰레기가 가장 많이 늘었어. 그해는 다르게 해 봐.'
     },
     dark: {
       kind: '실패',
@@ -1052,7 +1068,7 @@ const TEXT_KO = {
       verdict: '지구를 구하려다 사람을 잃었다.',
       text: '우물 밖으로 나왔지만 불빛이 하나도 없다. 당신이 떠나온 도시는 세워진 적도 없다. 사람들이 살아가는 데 꼭 필요했던 것까지 지워 버렸기 때문이다. 어둠 속에서 붉은 단추가 다가온다. “많이 불편하시지요? 제가 도와드리겠습니다.” 전부 없애는 것은 답이 아니었다.',
       read: { env: '지구가 다 덮이기 전에 사람이 먼저 무너졌다.', civ: '불빛도 전화도 다음 세대로 이어지지 못했다.', rift: '발명을 하나 지울 때마다 우물에도 깊은 금이 갔다.' },
-      hint: '너무 많이 막았어. 다들 필요해서 만든 거야.'
+      hint: '{year}년에 불빛이 가장 많이 꺼졌어. 그해는 다르게 해 봐.'
     },
     caught: {
       kind: '실패',
@@ -1060,7 +1076,7 @@ const TEXT_KO = {
       verdict: '당신이 바꾼 일은 모두 없던 일이 됐다.',
       text: '금 간 우물이 무너져 내린다. 당신이 짧은 사이에 역사를 너무 많이 뜯어고쳤기 때문이다. 방문객이 위에서 내려다본다. “서두르셨군요.” 뒤틀린 역사에는 당신이 태어날 자리가 없다. 억지로 한꺼번에 바꾼 세상은 오래가지 못한다. 수첩만 남아 다음 요원을 기다린다.',
       read: { env: '당신이 줄여 놓은 쓰레기도 도로 쌓인다.', civ: '사람들은 당신이 다녀간 줄도 모른다.', rift: '아문 자리보다 새로 간 금이 더 많았다.' },
-      hint: '지켜보면 우물이 아물어. 크게 손대기 전에 쉬어 가.'
+      hint: '{year}년에 금이 가장 크게 갔어. 지켜보면 아무니까, 크게 손대기 전에 쉬어 가.'
     },
     return: {
       kind: '귀환',
@@ -1095,7 +1111,11 @@ const TEXT_KO = {
       name: '버려지지 않는 것들',
       verdict: '당신은 지구를 구했다.',
       text: '떨어진 과일에 곰팡이가 피었다. 사람들이 달려 나와 웃는다. 썩는다는 것은 지구가 다시 살아 있다는 뜻이다. 당신은 발명을 없애서 이긴 것이 아니다. 쓰고 버리는 습관을 끊어서 이겼다. 놈들이 노린 것은 플라스틱이 아니라 그 습관이었다. 방문객이 섰던 자리에는 붉은 단추만 남았다.',
-      read: { env: '예전에 버린 것은 남았지만, 더는 늘지 않는다.', civ: '조금 덜 편하지만, 도시의 불은 꺼지지 않았다.', rift: '역사를 바꾼 흉터다. 이제 그를 부르는 사람은 없다.' },
+      read: {
+        env: { low: '예전에 버린 것은 남았지만, 더는 늘지 않는다.', mid: '쓰레기는 더 늘지 않는다. 하지만 쌓인 것을 치우려면 오래 걸린다.', high: '땅이 거의 다 덮였다. 그래도 오늘부터는 더 쌓이지 않는다.' },
+        civ: { high: '불편은 크지 않다. 도시의 불이 환하다.', mid: '조금 덜 편하지만, 도시의 불은 꺼지지 않았다.', low: '많은 것을 잃었다. 남은 불은 몇 안 된다. 다시 켜는 일이 남았다.' },
+        rift: { low: '우물에는 가는 금 몇 줄뿐이다. 이제 그를 부르는 사람은 없다.', mid: '역사를 바꾼 흉터다. 이제 그를 부르는 사람은 없다.', high: '우물은 금투성이다. 한 걸음만 더 갔으면 당신도 사라졌다.' }
+      },
       coda: '비가 온다. 사람들은 접어 둔 봉지를 꺼낸다. 비에 젖은 당신의 수첩도 멀쩡하다. 버리지 않고 오래 써 온, 플라스틱 수첩이다.',
       ranks: {
         one: { name: '단추 하나', text: '모자란 증거를 우물의 금으로 메웠다. 아슬아슬했다.' },
@@ -1122,7 +1142,8 @@ const TEXT_KO = {
     env: '썩지 않는 쓰레기다. 100이면 지구가 다 덮인다.',
     civ: '사람들의 불빛과 도구다. 0이면 돌아갈 도시가 없다.',
     rift: '역사를 건드리면 금이 가고, 지켜보면 아문다. 100이면 당신도 사라진다.',
-    proof: '그의 수를 읽고 맞게 움직이면 증거가 잡힌다. 1965년까지 그의 힘만큼 모으면 이긴다.',
+    proof: '그의 속셈을 읽고 맞게 움직이면 증거가 잡힌다. 1965년까지 그의 힘만큼 모으면 이긴다.',
+    pick: '사람에게는 무엇이 필요한가. 방문객은 무엇을 바라는가. 둘을 살피고 골라라.',
     notebook: '당신이 알아낸 숫자가 수첩에 적혔다.'
   }
 };
@@ -1148,7 +1169,7 @@ const TEXT_EN = {
     watched: 'The Keepers are watching',
     envNote: 'The waste that never rots. At 100, the Earth is covered',
     civNote: 'The light and tools people live by. At 0, there is no city to go home to',
-    riftNote: 'The cracks in the Well. From {watched}, the Keepers see you. At 100, the Well falls',
+    riftNote: 'The cracks in the Well. From {watched}, the Keepers spot you, and you cannot redirect or block. At 100, the Well falls',
     loop: 'Agent {n}',
     now: 'Now',
     notebook: 'Notebook',
@@ -1156,7 +1177,8 @@ const TEXT_EN = {
     kicker: '{place}',
     visitor: 'Visitor',
     warn: 'The Keepers are watching you. Until the Well heals, you can only watch or delay.',
-    newClue: 'New clue',
+    newClue: 'New clue in the notebook',
+    resume: 'The Well cut out for a moment. You go down to the same years again, and his moves have not changed.',
     toEnding: 'What happened next',
     toFuture: 'To {future}',
     toEra: 'To {year}',
@@ -1189,8 +1211,9 @@ const TEXT_EN = {
     force: 'His power',
     move: 'His move',
     gap: 'Weak spot',
-    gapHit: 'You hit his weak spot. You kept what he let slip.',
-    gapNew: 'You wrote his weak spot in the notebook.',
+    gapHit: { rush: 'You hit his weak spot. Tired of waiting, he dropped his timetable, and you kept it.', lure: 'You hit his weak spot. Lost for words, he left his leaflet behind, and you kept it.', doubt: 'You hit his weak spot. He went on talking alone, and you took down every word.', free: 'You hit his weak spot. Left empty-handed, he dropped his account book, and you kept it.' },
+    gapNew: 'You found his weak spot. The next agent will be able to see it. A square of his plan is filled only when you break him.',
+    gapNewBreak: 'You found his weak spot. The next agent will be able to see it.',
     buttonRank: '{n} of 3 red buttons'
   },
   intro: {
@@ -1201,7 +1224,8 @@ const TEXT_EN = {
     go: 'Go down to {first}',
     agent: 'You are agent {n}. The notebook of the agents before you is now yours.',
     again: 'The apple still has not rotted.',
-    win: 'They sent one man. Gather evidence until 1965, and break his last word.',
+    againWon: 'Apples rot again now. But there are still roads no one has taken.',
+    win: 'They sent one man to talk people round. In 1965 you face him one last time. Gather enough evidence by then to beat him.',
     plan: 'We know {n} of the 16 squares in his plan.',
     help: 'The agent before you left you one piece of evidence.'
   },
@@ -1253,7 +1277,8 @@ const TEXT_EN = {
       redirect: 'The ad you swapped in muddies his words.',
       other: 'People who saw the ad take his side.'
     },
-    env: 'People who have grown used to the waste believe him.'
+    env: 'People who have grown used to the waste believe him.',
+    envStill: 'Still, too much waste has already piled up. People who have grown used to it believe him even now.'
   },
   duel: {
     go: 'Face him',
@@ -1469,7 +1494,7 @@ const TEXT_EN = {
       opts: {
         watch: {
           how: 'Let the assistant report the result',
-          act: 'You stepped aside. The assistant ran upstairs with the powder.',
+          act: 'You did not stop the assistant, who ran upstairs with the powder.',
           react: 'The Visitor raised his hat to you. “Very wise.”',
           left: 'Radar goes up in planes. After the war, plastic wrapping comes pouring out.'
         },
@@ -1632,7 +1657,7 @@ const TEXT_EN = {
         civ: 'The comforts are still here. The land to enjoy them on is not.',
         rift: 'The Well has not fallen. The next agent can still go down.'
       },
-      hint: 'If you only watch, it’ll be too late. Pick the years when you have to act.'
+      hint: 'The waste grew the most in {year}. Try something else that year.'
     },
     dark: {
       kind: 'Failure',
@@ -1644,7 +1669,7 @@ const TEXT_EN = {
         civ: 'Neither light nor telephones reached the next generation.',
         rift: 'Each invention you erased left a deep crack in the Well.'
       },
-      hint: 'You blocked too much. People made those things because they needed them.'
+      hint: 'The most lights went out in {year}. Try something else that year.'
     },
     caught: {
       kind: 'Failure',
@@ -1656,7 +1681,7 @@ const TEXT_EN = {
         civ: 'People do not even know you were there.',
         rift: 'There were more new cracks than healed ones.'
       },
-      hint: 'Watching lets the Well heal. Take a breath before you do anything big.'
+      hint: 'The worst cracks came in {year}. Watching heals them, so take a breath before you do anything big.'
     },
     return: {
       kind: 'Return',
@@ -1706,9 +1731,9 @@ const TEXT_EN = {
       verdict: 'You saved the Earth.',
       text: 'There is mold on the fallen fruit. People run outside, laughing. If things can rot, the Earth is alive again. You did not win by getting rid of inventions. You won by breaking the habit of using things once and throwing them away. That habit, not plastic, was what they were after. Where the Visitor stood, only a red button is left.',
       read: {
-        env: 'What was thrown away long ago is still here, but it has stopped growing.',
-        civ: 'Life is a little less easy, but the city’s lights never went out.',
-        rift: 'The scars of changing history. No one is asking for him anymore.'
+        env: { low: 'What was thrown away long ago is still here, but it has stopped growing.', mid: 'The waste has stopped growing. But clearing what is piled up will take a long time.', high: 'The land is almost covered. Still, from today no more will pile up.' },
+        civ: { high: 'Life is not much harder. The city’s lights shine bright.', mid: 'Life is a little less easy, but the city’s lights never went out.', low: 'Much has been lost. Only a few lights are left. The work of relighting them lies ahead.' },
+        rift: { low: 'Only a few thin cracks mark the Well. No one is asking for him anymore.', mid: 'The scars of changing history. No one is asking for him anymore.', high: 'The Well is covered in cracks. One more step and you would have vanished too.' }
       },
       coda: 'It is raining. People take out the bags they folded away. Your notebook is soaked with rain, and still as good as new. It is plastic too, the kind you keep.',
       ranks: {
@@ -1737,6 +1762,7 @@ const TEXT_EN = {
     civ: 'The light and tools people live by. At 0, there is no city to go home to.',
     rift: 'The Well cracks when you tamper with history and heals when you only watch. At 100, you vanish with it.',
     proof: 'Read his move and answer it the right way, and you catch evidence. Gather as much as his power by 1965, and you win.',
+    pick: 'What do the people need? What does the Visitor want? Weigh both, then choose.',
     notebook: 'The numbers you found are now in the notebook.'
   }
 };
@@ -1941,7 +1967,8 @@ function fresh(keep) {
     reveal: false, seen: {}, clues: [], hints: [], found: [], fails: 0,   // found는 귀환을 등급으로 적는다. fails: 내리 실패한 횟수
     won: false,                   // 진엔딩을 봤다. 옛 수첩에서 옮긴 결말은 세지 않는다
     gaps: [], plan: [], planRead: false, planShow: false,   // 알아낸 빈틈(수), 꺾은 칸 '1955:rush', 계획표의 뒷면을 봤다, 이번 결말에 보인다
-    marsRead: false, marsShow: false   // 화성의 첫 장을 펼쳤다, 이번 결말에 둔다
+    marsRead: false, marsShow: false,   // 화성의 첫 장을 펼쳤다, 이번 결말에 둔다
+    entry: null       // 하던 시대에 들어설 때의 값. 다시 열면 여기서 이어진다. made: 이 판에서 고른 적이 있다
   }, keep || {});
   if (!s.knownGaps) s.knownGaps = s.loop < 2 ? [] : s.gaps.slice();   // 이번 판에 알아낸 빈틈은 다음 판부터 보인다
   if (s.proof === undefined) s.proof = START.proof + (helped(s) ? HELP_PROOF : 0);
@@ -1952,7 +1979,27 @@ const KEEP = ['read', 'seen', 'clues', 'hints', 'found', 'fails', 'won', 'gaps',
 const memory = () => Object.fromEntries(['reveal', ...KEEP].map(k => [k, state[k]]));
 function save() {
   const d = Object.fromEntries([...KEEP, 'loop', 'moves'].map(k => [k, state[k]]));
-  try { localStorage.setItem(STORE, JSON.stringify({ ...d, done: state.screen === 'end' })); } catch (e) {}
+  const done = state.screen === 'end', e = state.entry;
+  // 실패가 정해진 판은 시대를 남기지 않는다(다시 열면 처음부터). 실패한 시대만 다시 고를 수 없게
+  if (!done && e && e.made) d.run = state.dead ? {} : e;
+  try { localStorage.setItem(STORE, JSON.stringify({ ...d, done })); } catch (e) {}
+}
+// 시대에 들어설 때의 값을 적어 둔다
+const ENTRY = ['era', 'env', 'civ', 'rift', 'proof', 'picks', 'log', 'known', 'knownGaps', 'times'];
+const copyEntry = o => JSON.parse(JSON.stringify(Object.fromEntries(ENTRY.map(k => [k, o[k]]))));
+function keepEntry(made) {
+  tick();
+  state.entry = { ...copyEntry(state), made };
+}
+// 저장된 시대의 값. 모양이 다르면 null
+function readEntry(r) {
+  const n = r.era, arr = (v, len) => Array.isArray(v) && (len === undefined || v.length === len);
+  const nums = (o, keys) => !!o && keys.every(k => Number.isFinite(o[k]));
+  if (!Number.isInteger(n) || n < 0 || n >= ERAS.length || !nums(r, ['env', 'civ', 'rift', 'proof'])) return null;
+  if (!arr(r.picks, n) || !r.picks.every(k => KEYS.includes(k)) || !arr(r.log, n)) return null;
+  if (!r.log.every((l, i) => nums(l, ['env', 'civ', 'rift']) && l.key === r.picks[i] && (!l.answer || l.answer in ANSWERS))) return null;
+  if (!arr(r.known) || !arr(r.knownGaps) || !arr(r.times) || !r.times.every(t => t && typeof t.id === 'string' && Number.isFinite(t.ms))) return null;
+  return r;
 }
 function readStore(name) {
   try { return JSON.parse(localStorage.getItem(name)); } catch (e) { return null; }
@@ -1963,7 +2010,7 @@ function load() {
   const src = m && typeof m === 'object' ? m : { found: (readStore(OLD_STORE) || {}).found };
   const loop = Number.isInteger(src.loop) && src.loop > 0 ? src.loop : 1;
   return {
-    done: !!src.done, loop, moves: list(src.moves), fails: +src.fails || 0, won: !!src.won, planRead: !!src.planRead, marsRead: !!src.marsRead,
+    done: !!src.done, run: src.run && typeof src.run === 'object' ? src.run : null, loop, moves: list(src.moves), fails: +src.fails || 0, won: !!src.won, planRead: !!src.planRead, marsRead: !!src.marsRead,
     seen: src.seen && typeof src.seen === 'object' ? src.seen : {}, found: list(src.found).filter(e => ends.includes(e)),
     ...Object.fromEntries(['read', 'clues', 'hints', 'gaps', 'plan'].map(k => [k, list(src[k])]))
   };
@@ -2024,6 +2071,7 @@ function choose(key) {
   state.seen[era.id + ':' + key] = true;
   markRead(era.id);
   markRead(era.id + ':' + key);
+  if (state.entry) state.entry.made = true;
   state.picks.push(key);
   const gapHit = !!move && MOVES[move].gap === key;
   if (gapHit) { state.proof += GAP_PROOF; learnGap(move); }
@@ -2103,6 +2151,8 @@ function advance() {
     state.era += 1;
     state.phase = 'choose';
     state.reread = {};
+    keepEntry(true);
+    save();
   }
   enter();
   render();
@@ -2119,9 +2169,15 @@ function settle(fill) {
   show('.reply');
 }
 function begin() {
+  const entry = state.entry && state.entry.picks ? state.entry : null;   // 이어 하는 판
   rollFrom = FUTURE;
   state = fresh(Object.assign(memory(), { screen: 'play', loop: state.loop, moves: state.moves, times: state.times,
     known: state.loop < 2 ? [] : state.read.slice() }));
+  if (entry) {
+    const intro = state.times;
+    Object.assign(state, copyEntry(entry), { entry });
+    state.times = state.times.concat(intro);
+  } else keepEntry(false);
   enter();
   render();
   toTop();
@@ -2211,14 +2267,15 @@ function guideBox() {
   return end ? '<div class="clue"><small>' + tx('ui.guideRest') + '</small>' + tx('restHints.' + end) + '</div>' : '';
 }
 function introView() {
-  const first = state.loop === 1;
+  const first = state.loop === 1, e = state.entry;
   return '<section class="card intro">' +
     '<div class="kicker">' + tx('intro.kicker') + '</div>' +
     '<h1>' + (first ? tx('title') : tx('intro.agent', { n: state.loop })) + '</h1>' + plate('well') +
-    (first ? '<p class="lede">' + tx('intro.lede') + '</p><p>' + tx('intro.body') + '</p><p class="goal">' + tx('intro.goal') + '</p>' : '<p class="lede">' + tx('intro.again') + '</p>') +
+    (first ? '<p class="lede">' + tx('intro.lede') + '</p><p>' + tx('intro.body') + '</p><p class="goal">' + tx('intro.goal') + '</p>' : '<p class="lede">' + tx(state.won ? 'intro.againWon' : 'intro.again') + '</p>') +
     '<p class="win">' + tx('intro.win') + '</p>' +
     (first ? '' : '<p>' + tx('intro.plan', { n: state.plan.length }) + '</p>' + (helped(state) ? '<p class="goal">' + tx('intro.help') + '</p>' : '') + guideBox()) +
-    '<button class="go" data-act="begin">' + tx('intro.go') + '</button></section>';
+    (e ? '<p>' + tx('ui.resume') + '</p>' : '') +
+    '<button class="go" data-act="begin">' + tx('intro.go', e && e.picks ? { first: ERAS[e.era].year } : undefined) + '</button></section>';
 }
 // 게이지 예고: 아이콘과 숫자. 이름은 화면 읽기 프로그램에만 읽어 준다. name은 앞에 적을 선택의 이름
 function chips(fx, known, name) {
@@ -2227,7 +2284,7 @@ function chips(fx, known, name) {
 }
 /* 그림 자리(slot은 'ill', 선택 키, ART.screens의 이름): 전용 그림 → 기본 그림 파일 → 코드로 그린 그림. 뜻은 곁의 글이 전하므로 alt는 비운다 */
 const defFile = slot => ART.def + (KEYS.includes(slot) ? 'card-' + slot : 'ill-default') + '.webp';
-const broken = new Set(), defReady = new Set();   // 읽지 못한 그림, 읽어 둔 기본 그림 파일
+const broken = new Set(), defReady = new Set(), loaded = new Set();   // 읽지 못한 그림, 읽어 둔 기본 그림 파일, 한 번 뜬 그림
 function artSrc(slot) {
   const art = ART.eras[ERAS[state.era].id] || {}, own = slot === 'ill' ? art.ill : KEYS.includes(slot) ? (art.cards || {})[slot] : ART.screens[slot];
   const file = own && own.ready ? ART.dir + own.file + '.webp' : '';
@@ -2235,7 +2292,8 @@ function artSrc(slot) {
 }
 function artInner(slot) {
   const src = artSrc(slot);
-  return src ? '<img src="' + src + '" alt="">' : drawArt(slot);
+  // 그림이 뜨기 전에는 아래에 깐 코드 그림이 보인다. 뜨면 걷는다
+  return src ? (loaded.has(src) ? '' : drawArt(slot)) + '<img src="' + src + '" alt="">' : drawArt(slot);
 }
 const artBox = slot => '<div class="art" data-slot="' + slot + '">' + artInner(slot) + '</div>';
 const plate = slot => '<div class="plate">' + artBox(slot) + '</div>';   // 도입과 결말의 삽화
@@ -2273,6 +2331,8 @@ const gain = (name, v, why) => '<p class="gain"><b>' + tx(name) + ' ' + sign(v) 
 // 응수가 치르는 값: '문명 −12 · 증거 +1'
 const costText = fx => [...['env', 'civ', 'rift'].filter(g => fx[g]).map(g => tx('ui.' + g) + ' ' + sign(fx[g])), ...(fx.proof ? [tx('ui.proof') + ' ' + sign(fx.proof)] : [])].join(' · ');
 const toFuture = () => '<button class="go" data-act="advance">' + tx('ui.toFuture') + '</button>';
+// 그의 힘이 바뀐 까닭의 열쇠. 1955년에 광고를 막거나 바꾼 판은 쌓인 쓰레기의 까닭을 달리 말한다
+const forceKey = why => 'force.' + (why === 'env' && ['block', 'redirect'].includes(pickOf(state.picks, '1955')) ? 'envStill' : why);
 // 결과: 한 일 → 반응 → 남은 것 → (1965년) 1955년의 메아리 → 숫자 → (첫 결과) 게이지 안내 → 증거와 그의 힘이 바뀐 까닭 → 새 단서 표시 → 맞수
 function resultView(era) {
   const last = state.log[state.log.length - 1], opt = 'opts.' + last.key + '.';
@@ -2285,17 +2345,18 @@ function resultView(era) {
     const p = pickOf(state.picks, era.link.from);
     html += beat('<p class="echo">' + eraTx(era, 'link.' + (p in era.link.factor ? p : 'other')) + '</p>', 1.4);
   }
-  html += beat(chips(last, true, tx('opts.' + last.key + '.name')), .8);
+  html += chips(last, true, tx('opts.' + last.key + '.name'));   // 변화량은 기다리지 않고 보인다. 응수 단추보다 늦게 뜨면 못 보고 넘긴다
   if (state.loop === 1 && state.era === 0) html += beat('<p>' + tx('teach.lead') + '</p>' +
     reads(g => '<span class="bar"><i style="width:' + state[g] + '%"></i></span>', g => tx('teach.' + g)), .8);
-  if (last.gapHit) html += beat(gain('ui.proof', GAP_PROOF, 'ui.gapHit'), .8);
-  if (last.force) html += beat(gain('ui.force', last.force.add, 'force.' + last.force.why), .8);
+  if (last.gapHit) html += beat(gain('ui.proof', GAP_PROOF, 'ui.gapHit.' + moveNow()), .8);
+  if (last.force) html += beat(gain('ui.force', last.force.add, forceKey(last.force.why)), .8);
   if (state.newClues.length) html += beat('<span class="newclue">' + tx('ui.newClue') + '</span>', 0);
   if (folded) html += rereadBtn('out');
-  if (answering() || last.answer) html += counterView(era, last, beat);
-  if (!answering()) html += '<button class="go" data-act="advance">' + (state.dead ? tx('ui.toEnding') : facing() ? tx('duel.go') :
+  let next = answering() || last.answer ? counterView(era, last, beat) : '';
+  if (!answering()) next += '<button class="go" data-act="advance">' + (state.dead ? tx('ui.toEnding') : facing() ? tx('duel.go') :
     state.era === ERAS.length - 1 ? tx('ui.toFuture') : tx('ui.toEra', { year: ERAS[state.era + 1].year })) + '</button>';
-  return '<div class="result' + (staged ? '' : ' all') + '">' + html + '</div>';
+  // 읽은 결과는 차례를 두지 않고 한꺼번에 보인다
+  return '<div class="result' + (staged && !folded ? '' : ' all') + '"><div class="col">' + html + '</div><div class="col">' + next + '</div></div>';
 }
 // 맞수: 그가 맞받는 장면 → (첫 맞수) 규칙 → 응수 단추 셋, 응수한 뒤에는 단추 대신 그 결과
 function counterView(era, last, beat) {
@@ -2313,21 +2374,21 @@ function counterView(era, last, beat) {
   }).join('') + '</div>';
   else html += '<div class="reply">' + fold('reply', id + ':' + a, '<p class="out">' + eraTx(era, path + a) + '</p>') +
     '<p class="gain"><b>' + tx('answers.' + a + '.name') + '</b>' + costText(fx(a)) + '</p>' +
-    (last.gapNew || last.planNew ? '<div>' + (last.gapNew ? '<span class="newclue">' + tx('ui.gapNew') + '</span>' : '') + (last.planNew ? '<span class="newclue">' + tx('plan.new') + '</span>' : '') + '</div>' : '') + '</div>';
+    (last.gapNew || last.planNew ? '<div>' + (last.gapNew ? '<span class="newclue">' + tx(a === 'break' ? 'ui.gapNewBreak' : 'ui.gapNew') + '</span>' : '') + (last.planNew ? '<span class="newclue">' + tx('plan.new') + '</span>' : '') + '</div>' : '') + '</div>';
   return '<div class="counter">' + html + '</div>';
 }
 // 대결: 그의 힘을 한 줄씩 셈하고 증거를 내려놓는다. 모자라면 메울지 물러날지 고른다
 function duelView() {
   const d = duelOf(state), li = (name, v, cls) => '<li' + (cls ? ' class="' + cls + '"' : '') + '><span>' + name + '</span><b>' + v + '</b></li>', out = k => '<p class="out">' + tx('duel.' + k) + '</p>';
   const filled = state.duel === 'one';
-  return '<div class="result duel all">' + out('open') +
-    '<ul class="sum">' + li(tx('force.base'), FORCE) + forceLines(state.picks, state.env).map(f => li(tx('force.' + f.why), sign(f.add))).join('') + li(tx('ui.force'), d.force, 'total') + '</ul>' +
-    out('lay') + '<ul class="sum">' + li(tx('ui.proof'), state.proof, 'total') + '</ul>' +
+  return '<div class="result duel all"><div class="col">' + out('open') +
+    '<ul class="sum">' + li(tx('force.base'), FORCE) + forceLines(state.picks, state.env).map(f => li(tx(forceKey(f.why)), sign(f.add))).join('') + li(tx('ui.force'), d.force, 'total') + '</ul>' +
+    out('lay') + '<ul class="sum">' + li(tx('ui.proof'), state.proof, 'total') + '</ul></div><div class="col">' +
     (d.short ? '<p class="out"><b>' + tx('duel.short', { n: d.short }) + '</b></p>' : '') +
     (state.duel ? '<div class="reply">' + (filled ? out('filled') + gain('ui.rift', d.cost) : '') + out(state.duel === 'back' ? 'retreat' : 'win') + '</div>' + toFuture()
       : (d.can ? '' : '<p>' + tx('duel.fillLocked') + '</p>') + '<div class="answers">' +
         (d.can ? '<button class="ans" data-act="fill"><b>' + tx('duel.fill') + '</b> <span class="cost">· ' + tx('ui.rift') + ' ' + sign(d.cost) + '</span></button>' : '') +
-        '<button class="ans" data-act="back"><b>' + tx('duel.back') + '</b></button></div>') + '</div>';
+        '<button class="ans" data-act="back"><b>' + tx('duel.back') + '</b></button></div>') + '</div></div>';
 }
 // 그의 수 알림. 빈틈 칸은 첫 판의 첫 시대에는 없다
 function rivalBox(era) {
@@ -2339,6 +2400,7 @@ function rivalBox(era) {
 }
 function chooseView(era) {
   return rivalBox(era) + (state.rift >= WATCHED_AT ? '<div class="warn">' + tx('ui.warn') + '</div>' : '') +
+    (state.loop === 1 && state.era === 0 ? '<p class="legend">' + tx('teach.pick') + '</p>' : '') +
     (state.loop === 1 && state.era === 1 ? '<p class="legend">' + tx('ui.legend') + '</p>' : '') +
     '<div class="opts">' + KEYS.map(k =>
       '<button class="opt" data-act="choose" data-key="' + k + '"' + (isLocked(state.rift, k) ? ' disabled' : '') + '>' + artBox(k) +
@@ -2381,15 +2443,31 @@ function foundList() {
 }
 // 게이지 풀이. 가까스로는 까닭이 둘이라 환경과 문명의 글이 두 벌이다
 function readText(base, g) {
+  if (state.ending === 'true') {   // 진엔딩은 마지막 값에 따라 셋
+    const v = state[g], level = g === 'env' ? (v <= 70 ? 'low' : v <= 84 ? 'mid' : 'high')
+      : g === 'civ' ? (v >= 41 ? 'high' : v >= 21 ? 'mid' : 'low')
+      : (v <= 30 ? 'low' : v <= 79 ? 'mid' : 'high');
+    return tx(base + '.read.' + g + '.' + level);
+  }
   const bad = g === 'env' ? state.env >= GRADE.barelyEnv : state.civ <= GRADE.barelyCiv;
-  // 이겼어도 땅이 거의 덮였으면 그 피해부터 말한다(가까스로의 글을 같이 쓴다)
-  if (state.ending === 'true' && g === 'env' && bad) return tx('endings.return.grades.barely.read.env.bad') + ' ' + tx(base + '.read.env');
   return tx(base + '.read.' + g + (state.ending === 'barely' && g !== 'rift' ? (bad ? '.bad' : '.ok') : ''));
+}
+// 실패한 게이지를 가장 크게 나쁘게 한 시대의 해. 개입과 그의 몫을 0~100으로 자르기 전 값으로 더한다. 같으면 앞 시대
+const WORST = { doom: ['env', 1], dark: ['civ', -1], caught: ['rift', 1] };
+function worstYear(id) {
+  const [g, dir] = WORST[id];
+  let year, top = -Infinity;
+  state.log.forEach((l, i) => {
+    let v = g === 'rift' ? OPT[l.key].rift : l[g];   // 기록의 rift는 자른 뒤의 값이다
+    if (l.answer) v += answerFx(l.answer, state.moves[i], l.key, state.loop === 1)[g];
+    if (v * dir > top) { top = v * dir; year = ERAS[i].year; }
+  });
+  return year;
 }
 // 결말: 종류와 이름 → 답 한 줄 → (진엔딩) 등급 → 본문 → 게이지 풀이 → (진엔딩) 마지막 장면 → 힌트 → (첫 판) 수첩 안내 → (열여섯 칸을 채운 판) 계획표의 뒷면
 function endView() {
   const id = kindOf(state.ending), grade = id === 'return' ? 'endings.return.grades.' + state.ending : '', base = grade || 'endings.' + id;
-  const failHint = tx('endings.' + id + '.hint'), rank = GRADES.indexOf(state.ending) + 1;
+  const failHint = WORST[id] ? tx('endings.' + id + '.hint', { year: worstYear(id) }) : '', rank = GRADES.indexOf(state.ending) + 1;
   const folded = id !== 'true' && state.known.includes('end:' + state.ending) && !state.reread.end;   // 진엔딩은 접지 않는다
   const coda = tx(base + '.coda'), won = id === 'true' && RANKS.indexOf(state.duel) + 1;   // 진엔딩이면 단추의 수
   const dots = n => '●'.repeat(n) + '○'.repeat(3 - n);
@@ -2440,7 +2518,7 @@ function renderNotebook() {
       if (state.reveal || state.seen[era.id + ':' + k]) html += pickRow(i, k);
     }));
     html += '</tbody></table></div>';
-    ERAS.filter(e => e.link).forEach(e => { html += '<p>' + tx('eras.' + e.id + '.link.note') + '</p>'; });
+    ERAS.filter(e => e.link && (state.reveal || KEYS.some(k => state.seen[e.id + ':' + k]))).forEach(e => { html += '<p>' + tx('eras.' + e.id + '.link.note') + '</p>'; });
   }
   html += foundList();
   if (gaugesOn()) html += '<p>' + ['env', 'civ', 'rift'].map(g => tx('ui.' + g) + ': ' + tx('ui.' + g + 'Note')).join('<br>') + '</p><p>' + tx('ui.legend') + '</p><p>' + tx('teach.proof') + '</p>';
@@ -2478,6 +2556,13 @@ document.addEventListener('click', ev => {
 document.addEventListener('change', ev => {
   if (ev.target.id === 'reveal') { state.reveal = ev.target.checked; render(); }
 });
+document.addEventListener('load', ev => {
+  const img = ev.target, box = img instanceof HTMLImageElement && img.closest('.art');
+  if (!box) return;
+  loaded.add(img.getAttribute('src'));
+  const under = box.querySelector('svg');
+  if (under) under.remove();
+}, true);
 // 그림을 못 읽으면(파일 없음, 파일 하나로 올린 데모) 그 자리를 다음 순서의 그림으로 바꾼다
 document.addEventListener('error', ev => {
   const img = ev.target, box = img instanceof HTMLImageElement && img.closest('.art');
@@ -2493,11 +2578,13 @@ function start(d) {
   loadLang();
   if (d && d.screen && d.v === STATE_V) { state = fresh(d); if (typeof state.reread !== 'object') state.reread = {}; }
   else {   // 결말까지 본 뒤에 닫았으면 다음 요원으로, 도중에 닫았으면 같은 수로 그 판을 다시 시작한다
-    const { done, ...m } = load();
+    const { done, run, ...m } = load();
     m.loop += done ? 1 : 0;
     const kept = !done && m.moves.length === FIRST_MOVES.length && m.moves.every(k => k in MOVES);
     m.moves = m.loop < 2 ? FIRST_MOVES : kept ? m.moves : drawMoves(m.plan, Math.random);
     state = fresh(m);
+    // 끝나지 않은 판: 같은 속셈이면 하던 시대의 처음에서 잇는다. 이을 값이 없으면 처음부터
+    if (!done && run && kept) state.entry = readEntry(run) || { made: true };
     if (m.loop > 1) save();
   }
   if (!DEBUG) state.reveal = false;
