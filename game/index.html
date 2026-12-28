@@ -405,7 +405,7 @@ const START = { env: 12, civ: 48, rift: 10, proof: 0 };
 const WATCHED_AT = 80;      // 균열이 이 값 이상이면 큰 개입 불가
 const ENV_DANGER = 75;      // 환경 피해가 이 값 이상이면 위험 표시
 const CIV_DANGER = 20;      // 문명이 이 값 이하면 위험 표시
-const GRADE = { barelyEnv: 85, barelyCiv: 10, nearEnv: 70 };   // 귀환 등급의 경계
+const GRADE = { barelyEnv: 85, barelyCiv: 10, nearEnv: 70, nearShort: 4 };   // 귀환 등급의 경계. nearShort: 대결에서 물러난 판이 '한 걸음 앞'이려면 모자란 증거가 이 값 이하
 const HELP_AFTER = 10;      // 이만큼 판을 끝내고도 진엔딩을 못 봤으면 돕는다
 const HELP_AFTER_FAILS = 5;    // 진엔딩 전에 이만큼 내리 실패해도 돕는다
 const HELP_PROOF = 1;       // 도움: 이만큼의 증거를 들고 시작한다
@@ -458,7 +458,7 @@ const PLAN_SIZE = ERAS.filter(e => !e.duel).length * MOVE_KEYS.length;   // 계�
 
 /* 그의 힘과 대결 */
 const FORCE = 10;
-const FORCE_ENV = { over: 70, add: 1, why: 'env' };   // 다섯째 답까지 더한 환경 피해가 over를 넘으면
+const FORCE_ENV = { over: 60, add: 1, why: 'env' };   // 다섯째 답까지 더한 환경 피해가 over를 넘으면
 const FILL_RIFT = 25;       // 모자란 증거 하나를 메우는 균열
 const RANKS = ['one', 'two', 'three'];   // 진엔딩의 등급. 순서가 단추의 수다
 
@@ -538,7 +538,8 @@ function duelOf(s) {
 }
 function gradeOf(s) {
   if (s.env >= GRADE.barelyEnv || s.civ <= GRADE.barelyCiv) return 'barely';
-  return s.env <= GRADE.nearEnv ? 'near' : 'held';
+  const short = s.duel === 'back' ? duelOf(s).short : 0;   // 대결에 들어가지 않은 귀환은 환경과 문명만 본다
+  return s.env <= GRADE.nearEnv && short <= GRADE.nearShort ? 'near' : 'held';
 }
 // 다섯 시대를 넘긴 판의 결말: 'true' 또는 귀환 등급. s.duel: 대결의 끝(RANKS 가운데 하나면 이겼다)
 const judge = s => RANKS.includes(s.duel) ? 'true' : gradeOf(s);
