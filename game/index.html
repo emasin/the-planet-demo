@@ -301,6 +301,31 @@ div.beat,.page{display:flex;flex-direction:column;align-items:flex-start;gap:8px
 .intro h1{font-size:clamp(40px,11vw,76px);font-weight:800;letter-spacing:-.02em;color:var(--era)}
 .agent{font-weight:600;letter-spacing:0;text-wrap:wrap}
 .intro h1.agent{font-size:22px;font-weight:600;letter-spacing:0;color:var(--text)}
+/* 첫 판의 도입 다섯 컷: 그림 → 글 → 점과 단추. 머리에는 톱니와 '건너뛴다'만 둔다.
+   그림 다섯과 글 다섯을 저마다 한자리에 겹쳐 두고 지금 컷(.on)만 보인다. 그래서 글 칸의 높이가 가장 긴 글(5컷은 제목까지)에 맞고 단추가 움직이지 않는다 */
+.prologue :is(.brand,.loop,.strip,.gauges,.notebook){display:none}
+.wrap.prologue{padding-bottom:24px}
+.prologue .top-r{margin-left:auto}
+.skip{align-self:center;min-height:44px;margin:-10px 0;padding:0 8px;background:none;border:0;font-size:14px;color:var(--muted);cursor:pointer}
+.skip:hover{color:var(--text)}
+.opening{display:flex;flex-direction:column;gap:16px;width:100%;margin:0 auto}
+.opening .plate{display:grid;width:100%;isolation:isolate}
+.pane{grid-area:1/1;opacity:0;transition:opacity 0s .5s,transform 0s .5s}   /* 물러나는 그림은 새 그림이 다 덮을 때까지 그대로 있다 */
+.pane.on{z-index:1;opacity:1;transform:scale(1.03);transition:opacity .5s,transform 12s linear}
+@starting-style{.pane.on{transform:none}}   /* 첫 컷도 1.00배에서 커진다 */
+.cells{display:grid}
+.cut{grid-area:1/1;min-width:0;display:flex;flex-direction:column;gap:10px;visibility:hidden}
+.cut.on{visibility:visible;animation:beat .5s both}
+.cut h1{margin-top:auto;padding-top:6px;font-size:clamp(38px,11vw,60px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:var(--era)}
+.cut.on h1{animation:beat .8s 1.5s both}
+.still .cut.on,.still .cut.on h1{animation:none}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dots{display:flex;gap:8px}
+.dots i{width:9px;height:9px;border:1px solid var(--film);border-radius:50%}
+.dots .on{background:var(--film)}
+@media (min-width:601px){.opening{width:min(100%,max(420px,calc((100*var(--vh) - 400px)*1.5)))}}   /* 낮은 화면에서도 단추까지 한 화면에 */
+@media (max-width:600px){.opening .plate{width:calc(100% + 32px);margin:0 -16px;border-radius:0}}   /* .wrap의 좌우 여백만큼 넓힌다 */
+@media (max-width:600px) and (max-height:600px){.wrap.prologue{padding-bottom:12px}.opening{gap:10px}.cut{gap:6px}.cut .hand{font-size:15px;--lh:1.55}.cut h1{font-size:34px;padding-top:2px}}   /* 작은 폰에서도 단추까지 한 화면에 */
 /* 게이지 이름(과 막대나 값) 아래에 한 줄. 첫 결과의 안내와 결말의 풀이가 같이 쓴다 */
 .reads{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
 .reads li{border-top:1px solid var(--line);padding-top:8px}
@@ -422,6 +447,7 @@ h3.sub{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted)
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
+  .pane.on{transform:none}
 }
 </style>
 </head>
@@ -442,6 +468,7 @@ h3.sub{font-family:var(--body);font-size:13px;font-weight:600;color:var(--muted)
     <div class="brand"><b data-t="title"></b></div>
     <div class="top-r">
       <div class="loop" id="loop"></div>
+      <button class="skip" id="skip" data-act="skipcuts" data-t="intro.skip" hidden></button>
       <button class="gear" data-act="settings" aria-haspopup="dialog" data-t-aria="app.settings"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg></button>
     </div>
   </header>
@@ -872,9 +899,12 @@ const TEXT_KO = {
   },
   intro: {
     kicker: '{future}년 · 지구',
-    lede: '사과가 땅에 떨어진 지 석 달이 됐어. 그런데 아직도 안 썩었어.<br>벌레도 없고, 새싹도 없어. 땅이 다 비닐에 덮여 있거든. 바람이 불면 그 비닐만 바스락거려.<br>여기는 {future}년이야. 이제 지구는 어디를 가도 똑같아.',
-    body: '사람인 척하는 외계인들이 이렇게 만들어 놨어. 놈들은 이백 년도 더 전부터 플라스틱을 쓰라고 사람들한테 자꾸 권했어. 왜 그랬는지는 아직 아무도 몰라. 그래서 요원인 내가 과거로 가서 알아보기로 했어.<br>과거로 내려가는 통로가 하나 있어. 깊고 캄캄해서 다들 ‘우물’이라고 불러. 벽은 벌써 조금 갈라져 있는데, 내가 과거에서 눈에 띄면 더 갈라질 거야. 솔직히 좀 무서워.',
-    goal: '내가 못 돌아올지도 모르니까, 겪은 일은 이 수첩에 일기로 적어 둘 거야. 그러면 다음 사람이 이어서 갈 수 있겠지.<br>일단 플라스틱이 쓰이기 시작한 {first}년으로 가 보려고.',
+    cut1: '사과가 땅에 떨어진 지 석 달이 됐어.<br>그런데 아직도 안 썩었어.',
+    cut2: '벌레도 없고, 새싹도 없어. 땅이 다 비닐에 덮여 있거든.<br>여기는 {future}년이야. 이제 지구는 어디를 가도 똑같아.',
+    cut3: '사람인 척하는 외계인들이 한 짓이야.<br>놈들은 이백 년도 더 전부터 플라스틱을 쓰라고 권하고 다녔어. 왜 그랬는지는 아직 아무도 몰라.',
+    cut4: '요원인 내가 과거로 내려갈 통로야. 다들 ‘우물’이라고 불러. 벽이 조금 갈라져 있어.<br>못 돌아올지도 모르니까, 겪은 일은 이 수첩에 적어 둘 거야.',
+    cut5: '플라스틱이 쓰이기 시작한 {first}년부터, 놈들이 다녀간 다섯 해를 따라갈 거야.<br>증거를 모아서, 마지막 해에 놈들하고 맞붙어 이겨야 해.',
+    skip: '건너뛴다',
     go: '{first}년으로 내려간다',
     agent: '나는 요원 {n}호야. 앞사람이 쓰던 수첩을 이어받아서, 여기서부터는 내가 적어.',
     again: '사과는 아직도 안 썩었어.',
@@ -1656,9 +1686,12 @@ const TEXT_EN = {
   },
   "intro": {
     "kicker": "{future} · Earth",
-    "lede": "The apple fell three months ago, and it still hasn’t rotted.<br>There are no bugs and no sprouts, because the ground is all covered in plastic. When the wind blows, the plastic rustles, and that’s all you hear.<br>This is {future}. The whole Earth looks like this now.",
-    "body": "Aliens who pass for human did this. For more than two hundred years they’ve been talking people into using plastic, and nobody knows why yet. I’m an agent, so I’m going into the past to find out.<br>There’s one way down. It’s so deep and dark that everyone calls it the Well. The wall already has a few cracks, and it’ll crack more if I get noticed back there. Honestly, I’m a little scared.",
-    "goal": "I might not make it back, so I’m going to write down everything that happens in this notebook, like a diary. That way the next person can pick up where I stopped.<br>I’ll start with {first}, when plastic was just coming into use.",
+    "cut1": "The apple fell three months ago.<br>It still hasn’t rotted.",
+    "cut2": "There are no bugs and no sprouts, because the ground is all covered in plastic.<br>This is {future}. The whole Earth looks like this now.",
+    "cut3": "Aliens who pass for human did this.<br>For more than two hundred years they’ve been going around talking people into using plastic. Nobody knows why yet.",
+    "cut4": "I’m an agent, and this is my way down into the past. Everyone calls it the Well. The wall has a few cracks.<br>I might not make it back, so I’m going to write down everything that happens in this notebook.",
+    "cut5": "They came in five different years. I’ll follow them through each one, starting with {first}, when plastic was just coming into use.<br>I have to gather evidence, then face them in the last of those years and beat them.",
+    "skip": "Skip",
     "go": "Go down to {first}",
     "agent": "I’m Agent {n}. The person before me left this notebook, and from here on I’m the one writing in it.",
     "again": "The apple still hasn’t rotted.",
@@ -2574,9 +2607,12 @@ const TEXT_JA = {
   },
   "intro": {
     "kicker": "{future}年 · 地球",
-    "lede": "リンゴが地面に落ちて、三か月たった。なのに、まだ腐ってない。<br>虫もいないし、芽も出てない。地面が全部ビニールに覆われてるから。風が吹くと、そのビニールだけがカサカサ鳴る。<br>ここは{future}年。今の地球は、どこへ行ってもこんな感じ。",
-    "body": "こんなふうにしたのは、人のふりをした宇宙人たち。やつらは二百年以上も前から、プラスチックを使うように、人にすすめつづけてきた。理由はまだ誰も知らない。だから、調査員の自分が過去へ行って調べることになった。<br>過去へ下りる道が一つだけある。深くて真っ暗だから、みんな「井戸」って呼んでる。壁にはもう細いひびが入ってて、過去で人目につくと、そのひびが広がるんだって。正直、ちょっとこわい。",
-    "goal": "帰ってこられないかもしれないから、あったことはこの手帳に、日記にして残しておく。そうすれば、次の人が続きから行けるよね。<br>まずは、プラスチックが使われはじめた{first}年へ行ってみる。",
+    "cut1": "リンゴが地面に落ちて、三か月たった。<br>なのに、まだ腐ってない。",
+    "cut2": "虫もいないし、芽も出てない。地面が全部ビニールに覆われてるから。<br>ここは{future}年。今の地球は、どこへ行ってもこんな感じ。",
+    "cut3": "こんなふうにしたのは、人のふりをした宇宙人たち。<br>やつらは二百年以上も前から、プラスチックを使うように、人にすすめて回ってた。理由はまだ誰も知らない。",
+    "cut4": "調査員の自分は、ここから過去へ下りる。みんな「井戸」って呼んでる。壁には細いひびが入ってる。<br>帰ってこられないかもしれないから、あったことはこの手帳に書いておく。",
+    "cut5": "プラスチックが使われはじめた{first}年から、やつらが現れた五つの年を追いかける。<br>証拠を集めて、最後の年にやつらと対決して、勝たないと。",
+    "skip": "スキップ",
     "go": "{first}年へ下りる",
     "agent": "今度は調査員{n}号の番。前の人の手帳を受け継いで、ここからは自分が書く。",
     "again": "リンゴは、まだ腐ってない。",
@@ -3492,9 +3528,12 @@ const TEXT_ES = {
   },
   "intro": {
     "kicker": "{future} · La Tierra",
-    "lede": "Hace tres meses que la manzana cayó al suelo y todavía no se pudre.<br>No hay insectos ni brotes, porque el plástico cubre toda la tierra. Cuando sopla el viento, solo se oye crujir el plástico.<br>Es el año {future}. La Tierra ya es igual en todas partes.",
-    "body": "Esto lo hicieron unos extraterrestres que se hacen pasar por personas. Llevan más de doscientos años insistiéndole a la gente para que use plástico, y nadie sabe todavía por qué. Soy agente, así que me toca ir al pasado a averiguarlo.<br>Hay un camino que baja al pasado. Es tan hondo y oscuro que todos lo llaman ‘el Pozo’. Las paredes ya están un poco agrietadas, y si alguien se fija en mí allá abajo, se van a agrietar más. La verdad, me da algo de miedo.",
-    "goal": "Puede que no vuelva, así que voy a escribir en esta libreta lo que me pase, como en un diario. Así la próxima persona podrá seguir desde ahí.<br>Por lo pronto voy a {first}, cuando el plástico empezó a usarse.",
+    "cut1": "Hace tres meses que la manzana cayó al suelo.<br>Todavía no se pudre.",
+    "cut2": "No hay insectos ni brotes, porque el plástico cubre toda la tierra.<br>Es el año {future}. La Tierra ya es igual en todas partes.",
+    "cut3": "Esto lo hicieron unos extraterrestres que se hacen pasar por personas.<br>Llevan más de doscientos años insistiéndole a la gente para que use plástico. Nadie sabe todavía por qué.",
+    "cut4": "Soy agente, y por aquí voy a bajar al pasado. Todos lo llaman ‘el Pozo’. Las paredes están un poco agrietadas.<br>Puede que no vuelva, así que voy a escribir en esta libreta lo que me pase.",
+    "cut5": "Ellos aparecieron en cinco años distintos. Voy a seguirlos uno por uno, desde {first}, cuando el plástico empezó a usarse.<br>Tengo que juntar pruebas y, en el último de esos años, enfrentarme a ellos y ganarles.",
+    "skip": "Saltar",
     "go": "Bajar a {first}",
     "agent": "Soy agente, número {n}. La libreta era de la persona anterior, y desde aquí escribo yo.",
     "again": "La manzana sigue sin pudrirse.",
@@ -4326,8 +4365,13 @@ const TEXT_ES = {
 const ART = {
   dir: '../assets/art/ch1/',
   def: '../assets/art/default/',
-  // 도입(well)과 결말의 삽화. 결말은 state.ending의 값(귀환은 등급)으로 찾는다. 기본 그림은 ill-default
+  // 첫 판의 도입 다섯 컷(apple·field·visitor·well·descent), 둘째 판부터의 도입(well), 결말의 삽화. or: 파일이 없으면 대신 쓰는 그림.
+  // 결말은 state.ending의 값(귀환은 등급)으로 찾는다. 기본 그림은 ill-default
   screens: {
+    apple:   { file: 'ill-2090-apple', ready: true, or: 'well' },
+    field:   { file: 'ill-2090-field', ready: true, or: 'well' },
+    visitor: { file: 'ill-2090-visitor', ready: true, or: 'well' },
+    descent: { file: 'ill-2090-descent', ready: true, or: 'well' },
     well:   { file: 'ill-2090-well', ready: true },
     doom:   { file: 'ill-end-doom', ready: true },
     dark:   { file: 'ill-end-dark', ready: true },
@@ -4798,7 +4842,7 @@ function reread(part) {
 }
 function toTop() {
   window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-  const h = document.querySelector('#stage h1, #stage h2');
+  const h = document.querySelector('#stage .cut.on, #stage h1, #stage h2');
   if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
 }
 
@@ -4808,6 +4852,8 @@ function render() {
   state.why = false;
   document.documentElement.style.setProperty('--era', state.screen === 'play' ? era.accent : '#e2ab4b');
   $('wrap').classList.toggle('play', state.screen === 'play');
+  $('wrap').classList.toggle('prologue', opening());   // 도입 동안에는 머리의 제목과 번호, 띠, 게이지, 수첩을 숨긴다
+  $('skip').hidden = !opening() || cutNow() === OPENING.length;
   for (const [g, w] of [['env', 100 - ENV_DANGER], ['civ', CIV_DANGER], ['rift', 100 - WATCHED_AT]]) document.documentElement.style.setProperty('--' + g + '-zone', w + '%');
   renderFixed();
   renderStrip();
@@ -4918,15 +4964,50 @@ function guideBox() {
 const openTo = key => reduced ? Infinity : state.cuts[key] || 1;
 const more = (key, i) => ' data-more="' + i + '"' + (i < openTo(key) ? '' : ' hidden');
 const nextBtn = at => '<button class="next' + (at === undefined ? '' : ' beat" style="--d:' + at.toFixed(1) + 's') + '" data-act="next" aria-label="' + tx('ui.next') + '">▼</button>';
+/* 첫 판의 도입: 다섯 컷(docs/design/prologue.md). 지금 컷은 state.cuts.intro(1~5). 저장하지 않으므로 도중에 닫으면 1컷부터다. 하던 판이 있으면 나오지 않는다 */
+const OPENING = ['apple', 'field', 'visitor', 'well', 'descent'];   // 컷마다의 그림. 글은 intro.cut1~5
+const TURN_MS = 500;   // 컷이 바뀌는 시간(.pane의 transition과 같다). 그동안 누른 것은 세지 않는다
+let turnEnd = 0;
+const opening = () => state.screen === 'intro' && state.loop === 1 && !state.entry;
+const cutNow = () => state.cuts.intro || 1;
+const turning = () => performance.now() < turnEnd;
+const cutText = n => tx('intro.cut' + n).split('<br>').map(t => hand(t)).join('');
+// 다시 그릴 때(언어를 바꿨을 때)는 움직임 없이(still) 지금 컷을 보인다
+function openingView() {
+  const n = cutNow(), on = i => i + 1 === n ? ' on' : '', last = OPENING.length;
+  return '<section class="opening still" aria-live="off"><div class="plate">' + OPENING.map((slot, i) => '<div class="pane' + on(i) + '">' + artBox(slot) + '</div>').join('') + '</div>' +
+    '<div class="cells">' + OPENING.map((_, i) => '<div class="cut' + on(i) + '" tabindex="-1">' + cutText(i + 1) + (i + 1 === last ? '<h1>' + tx('title') + '</h1>' : '') + '</div>').join('') + '</div>' +
+    '<div class="foot"><span class="dots" aria-hidden="true">' + OPENING.map((_, i) => '<i class="' + on(i) + '"></i>').join('') + '</span>' +
+    '<button class="go" data-act="turn"' + (n === last ? ' hidden' : '') + '>' + tx('ui.next') + '</button>' +
+    '<button class="go" data-act="begin"' + (n === last ? '' : ' hidden') + '>' + tx('intro.go') + '</button></div></section>';
+}
+// n번째 컷으로. 새로 그리지 않고 .on만 옮겨야 그림이 교차한다
+function turnTo(n) {
+  if (!opening() || n < 1 || n > OPENING.length || n === cutNow()) return;
+  const box = document.querySelector('.opening'), last = n === OPENING.length;
+  state.cuts.intro = n;
+  turnEnd = performance.now() + TURN_MS;
+  box.classList.remove('still');
+  for (const q of ['.pane', '.cut', '.dots i']) box.querySelectorAll(q).forEach((el, i) => el.classList.toggle('on', i + 1 === n));
+  box.querySelector('[data-act="turn"]').hidden = last;
+  box.querySelector('[data-act="begin"]').hidden = !last;
+  $('skip').hidden = last;
+  const cut = box.querySelector('.cut.on');
+  cut.focus({ preventScroll: true });
+  cut.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+}
+// 그림이나 글을 눌렀다: 다음 컷. 마지막 컷에서는 제목을 바로 띄운다
+function tapOpening() {
+  if (turning()) return;
+  if (cutNow() < OPENING.length) turnTo(cutNow() + 1);
+  else document.querySelector('.opening').classList.add('still');
+}
 function introView() {
+  if (opening()) return openingView();
   const first = state.loop === 1, e = state.entry, head = '<div class="kicker">' + tx('intro.kicker') + '</div>';
   const go = (e ? hand(tx('ui.resume')) : '') + '<button class="go" data-act="begin">' + tx('intro.go', e && e.picks ? { first: ERAS[e.era].year } : undefined) + '</button>';
-  if (first) {   // 화면 셋: lede → body → goal과 단추. 하던 판이 있으면 이미 읽은 글이라 나누지 않는다
-    const m = i => e ? '' : more('intro', i);
-    return '<section class="card intro"' + (e ? '' : ' data-cut="intro"') + '>' + head + '<h1>' + tx('title') + '</h1>' + plate('well') +
-      hand(tx('intro.lede'), 'lede') + '<div class="page"' + m(1) + '>' + hand(tx('intro.body')) + '</div><div class="page"' + m(2) + '>' + hand(tx('intro.goal')) + go + '</div>' +
-      (e || openTo('intro') > 2 ? '' : nextBtn()) + '</section>';
-  }
+  if (first) return '<section class="card intro">' + head + '<h1>' + tx('title') + '</h1>' + plate('well') +   // 하던 판: 이미 읽은 글이라 나누지 않는다
+    OPENING.map((_, i) => hand(tx('intro.cut' + (i + 1)))).join('') + go + '</section>';
   return '<section class="card intro">' + head + '<h1 class="hand agent">' + tx('intro.agent', { n: state.loop }) + '</h1>' + plate('well') +
     hand(tx(state.won ? 'intro.againWon' : 'intro.again'), 'lede') + hand(tx('intro.win'), 'win') + hand(tx('intro.plan', { n: state.plan.length })) +
     (helped(state) ? hand(tx('intro.help')) : '') + guideBox() + go + '</section>';
@@ -4942,8 +5023,8 @@ const defFile = slot => ART.def + (KEYS.includes(slot) ? 'card-' + slot : 'ill-d
 const broken = new Set(), defReady = new Set(), loaded = new Set();   // 읽지 못한 그림, 읽어 둔 기본 그림 파일, 한 번 뜬 그림
 function artSrc(slot) {
   const art = ART.eras[ERAS[state.era].id] || {}, own = slot === 'ill' ? art.ill : KEYS.includes(slot) ? (art.cards || {})[slot] : ART.screens[slot];
-  const file = own && own.ready ? ART.dir + own.file + '.webp' : '';
-  return [file, defReady.has(defFile(slot)) ? defFile(slot) : ''].find(f => f && !broken.has(f)) || '';
+  const path = a => a && a.ready ? ART.dir + a.file + '.webp' : '';
+  return [path(own), own && own.or ? path(ART.screens[own.or]) : '', defReady.has(defFile(slot)) ? defFile(slot) : ''].find(f => f && !broken.has(f)) || '';
 }
 function artInner(slot) {
   const src = artSrc(slot);
@@ -5345,6 +5426,7 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('[data-act]'), box = document.querySelector('.result');
   if (!b) {
     if (ev.target.closest('.settings')) { if (ev.target === $('settings')) $('settings').close(); return; }   // 판의 바깥을 누르면 닫는다
+    if (ev.target.closest('.opening')) { tapOpening(); return; }
     const staging = box && !box.classList.contains('all');
     if (staging) { box.classList.add('all'); return; }
     // 끊어 보이는 글은 본문 아무 데나 눌러도 다음 장면이 붙는다
@@ -5364,12 +5446,21 @@ document.addEventListener('click', ev => {
   else if (act === 'say') say(b.dataset.key === 'skip' ? null : b.dataset.key);
   else if (act === 'why') toggleWhy();
   else if (act === 'advance') advance();
-  else if (act === 'begin') begin();
+  else if (act === 'turn') tapOpening();
+  else if (act === 'skipcuts') turnTo(OPENING.length);
+  else if (act === 'begin') { if (!turning()) begin(); }   // 다음을 두 번 누른 것이 5컷의 단추에 닿지 않게
   else if (act === 'again') again();
   else if (act === 'reread') reread(b.dataset.part);
   else if (act === 'wipe') wipe();
   else if (act === 'settings') openSettings();
   else if (act === 'close-settings') $('settings').close();
+});
+// 도입: ← 앞 컷, → 다음 컷
+document.addEventListener('keydown', ev => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+  if (!step || !opening() || $('settings').open || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  if (!turning()) turnTo(cutNow() + step);
 });
 document.addEventListener('change', ev => {
   if (ev.target.id === 'reveal') { state.reveal = ev.target.checked; render(); }
